@@ -1,0 +1,343 @@
+{
+  "label_mapping_status": "provisional",
+  "label_mapping_source": "Tao et al. (2024), Table 2, class order 0-6; Figshare 21781463 provides no independent label map",
+  "label_mapping_warning": "类别名称按论文 Table 2 顺序推定；块边界和每类样本数与论文一致，但故障名称映射尚未得到独立验证。",
+  "model": {
+    "model": "TinyMLP",
+    "input_dim": 600,
+    "hidden_dim": 16,
+    "output_dim": 7,
+    "activation": "ReLU",
+    "n_parameters": 9735,
+    "seed": 42,
+    "epochs_run": 66,
+    "best_epoch": 46,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "val_fraction": 0.1,
+    "patience": 20,
+    "normalization": "standardization; mean/std computed from training split only",
+    "label_mapping_status": "provisional",
+    "label_mapping_source": "Tao et al. (2024), Table 2, class order 0-6; Figshare 21781463 provides no independent label map",
+    "train_size": 15750,
+    "val_size": 1750,
+    "test_size": 10500
+  },
+  "data": {
+    "n_train": 15750,
+    "n_val": 1750,
+    "n_test": 10500,
+    "n_features": 600,
+    "n_classes": 7
+  },
+  "training": {
+    "best_epoch": 46,
+    "epochs_run": 66,
+    "best_val_loss": 6.0216072597540915e-05,
+    "train_seconds": 27.238616466522217
+  },
+  "val": {
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "per_class_precision": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "per_class_f1": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "support": [
+      250,
+      250,
+      250,
+      250,
+      250,
+      250,
+      250
+    ],
+    "confusion_matrix": [
+      [
+        250,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        250,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        250,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        250,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        250,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        250,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        250
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "per_class_precision": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "per_class_f1": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "support": [
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500
+    ],
+    "confusion_matrix": [
+      [
+        1500,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1500,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1500,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1500,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1500,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1500,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1500
+      ]
+    ]
+  },
+  "confidence": {
+    "val": {
+      "max_prob": {
+        "mean": 0.9999397993087769,
+        "min": 0.9998294115066528,
+        "p05": 0.9998358488082886,
+        "p50": 0.999962568283081,
+        "p95": 0.9999872446060181
+      },
+      "margin": {
+        "mean": 0.999904215335846,
+        "min": 0.9997305870056152,
+        "p05": 0.9997417330741882,
+        "p50": 0.9999411106109619,
+        "p95": 0.9999818801879883
+      },
+      "entropy": {
+        "mean": 0.0006992573034949601,
+        "max": 0.001854024943895638,
+        "p95": 0.0017910340102389455
+      },
+      "energy": {
+        "mean": -10.616656303405762,
+        "min": -12.280681610107422,
+        "p05": -12.277318954467773,
+        "p50": -10.625911712646484,
+        "p95": -9.343659400939941
+      }
+    },
+    "test": {
+      "max_prob": {
+        "mean": 0.9999397993087769,
+        "min": 0.9998288154602051,
+        "p05": 0.9998363256454468,
+        "p50": 0.999962568283081,
+        "p95": 0.9999872446060181
+      },
+      "margin": {
+        "mean": 0.9999043941497803,
+        "min": 0.9997299313545227,
+        "p05": 0.9997426271438599,
+        "p50": 0.9999411106109619,
+        "p95": 0.9999818801879883
+      },
+      "entropy": {
+        "mean": 0.0006988696404732764,
+        "max": 0.0018599472241476178,
+        "p95": 0.0017867248971015215
+      },
+      "energy": {
+        "mean": -10.616898536682129,
+        "min": -12.283795356750488,
+        "p05": -12.277488708496094,
+        "p50": -10.626323699951172,
+        "p95": -9.345037460327148
+      }
+    }
+  },
+  "resources": {
+    "n_parameters": 9735,
+    "float32_weight_bytes": 38940,
+    "float32_weight_kib": 38.02734375,
+    "normalization_bytes": 4800,
+    "compiled_const_bytes_explicit_norm": 43740,
+    "compiled_const_bytes_folded": 38940,
+    "compiled_const_kib_explicit_norm": 42.71484375,
+    "compiled_const_kib_folded": 38.02734375,
+    "c_header_text_bytes": 166988,
+    "sram_estimate_bytes": 2520,
+    "sram_estimate_kib": 2.4609375,
+    "mcu_macs_per_inference": 9712,
+    "mcu_estimated_cycles_1mac_per_cycle": 9712,
+    "mcu_estimated_ms_at_80mhz_1mac_per_cycle": 0.1214,
+    "python_batch1_ms": 0.06285919999936596,
+    "python_batch_all_ms": 6.476200000179233
+  },
+  "export_check": {
+    "explicit_norm_max_abs_diff": 9.5367431640625e-07,
+    "folded_norm_max_abs_diff": 6.67572021484375e-06
+  },
+  "files": {
+    "pth": "models/best_model.pth",
+    "weights_h": "models/model_weights_folded.h",
+    "test_vectors_h": "models/test_vectors.h",
+    "normalization_npz": "models/normalization.npz",
+    "folded_npz": "models/model_folded.npz",
+    "confusion_matrix_png": "results/confusion_matrix.png",
+    "training_curve_png": "results/training_curve.png"
+  }
+}

@@ -1,0 +1,36 @@
+﻿最终版测试记录（TM4C123_TinyMLP_TrackCircuit_Demo 目录）
+============================================================
+
+固件：
+  IAR EWARM 8.30.1.114 / TM4C123GH6PM
+  code           : 9,220 B
+  readonly data  : 56,236 B
+  readwrite data : 14,754 B（含 4K CSTACK）
+  Flash          : 65,456 B（63.9 KiB，25.0%）
+  SRAM           : 14,754 B（14.4 KiB，45.0%）
+  errors 0 / warnings 6
+
+驱动/头文件：
+  LCD: 自写 MIT UC1701 驱动，LCD 显示已人工确认
+  CMSIS: tm4c_irq.h + tm4c_cmsis.h 兼容包装
+  旧头/新头双构建、双烧录验证通过；内存布局一致
+
+网页监控台发一条随机样本到板子：
+  PC 预测 : 4
+  MCU 预测: 4
+  pmax    : 100.0%
+  energy  : -11.26
+  status  : FAULT
+  result  : 一致
+
+蜂鸣器：
+  POST /api/beep -> 已发送 BEEP
+  串口          -> ACK,BEEP
+
+停止：
+  串口 STOP -> ACK,STOP
+
+说明：
+  - 当前固件使用 MIT UC1701 驱动和最小 MIT 中断头；
+  - 旧驱动/旧头文件备份在 _open_source_private/，可回滚；
+  - 数据集/论文/第三方库许可证见 THIRD_PARTY_NOTICES.md。

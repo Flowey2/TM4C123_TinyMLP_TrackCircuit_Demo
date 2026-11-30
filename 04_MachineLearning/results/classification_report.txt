@@ -1,0 +1,16 @@
+Label mapping status: provisional
+类别名称按论文 Table 2 顺序推定；块边界和每类样本数与论文一致，但故障名称映射尚未得到独立验证。
+
+                                             precision    recall  f1-score   support
+
+                                  0 Healthy   1.000000  1.000000  1.000000      1500
+                         1 Poor tuning unit   1.000000  1.000000  1.000000      1500
+                              2 Broken rail   1.000000  1.000000  1.000000      1500
+         3 Poor mechanical insulation joint   1.000000  1.000000  1.000000      1500
+                          4 Poor attenuator   1.000000  1.000000  1.000000      1500
+  5 Fault of first capacitor at sending end   1.000000  1.000000  1.000000      1500
+6 Fault of third capacitor at receiving end   1.000000  1.000000  1.000000      1500
+
+                                   accuracy                       1.000000     10500
+                                  macro avg   1.000000  1.000000  1.000000     10500
+                               weighted avg   1.000000  1.000000  1.000000     10500

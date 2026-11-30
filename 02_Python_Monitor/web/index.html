@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZPW-2000A 串口监控台</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>ZPW-2000A 串口监控台</h1>
+            <p>Tiny MLP · TM4C123GH6PM · UC1701 · COM10</p>
+        </div>
+        <div id="serial-badge" class="badge badge-wait">串口连接中…</div>
+    </header>
+
+    <main>
+        <section class="cards">
+            <article class="card">
+                <h2>板载按键</h2>
+                <div class="big-row">
+                    <div>
+                        <span class="label">PF0 / SW2</span>
+                        <strong id="pf0">?</strong>
+                    </div>
+                    <div>
+                        <span class="label">PF4 / SW1</span>
+                        <strong id="pf4">?</strong>
+                    </div>
+                </div>
+                <p class="muted">串口报告值</p>
+                <p id="last-update" class="muted">最后更新：--</p>
+            </article>
+
+            <article class="card">
+                <h2>当前向量</h2>
+                <p id="vec" class="big-text">--</p>
+                <p id="last-line" class="muted">等待串口数据…</p>
+                <p class="muted">按 PF4 后由串口日志更新。</p>
+            </article>
+
+            <article class="card">
+                <h2>模型输出</h2>
+                <div class="big-row">
+                    <div>
+                        <span class="label">类别</span>
+                        <strong id="pred">--</strong>
+                    </div>
+                    <div>
+                        <span class="label">置信度</span>
+                        <strong id="pmax">--</strong>
+                    </div>
+                    <div>
+                        <span class="label">energy</span>
+                        <strong id="energy">--</strong>
+                    </div>
+                </div>
+                <p id="status" class="status status-wait">等待推理</p>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>随机测试样本</h2>
+                <div class="buttons">
+                    <button id="btn-sample">随机抽取一条</button>
+                    <button id="btn-send" class="secondary" disabled>发送到开发板</button>
+                    <button id="btn-beep" class="secondary">测试蜂鸣器</button>
+                </div>
+            </div>
+
+            <div id="sample-info" class="sample-info">
+                点击“随机抽取一条”，查看 600 维波形和 PC 预测。
+            </div>
+            <canvas id="waveform" height="220"></canvas>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>手动输入样本</h2>
+                <div class="buttons">
+                    <button id="btn-manual-send">校验并发送</button>
+                    <button id="btn-manual-clear" class="secondary">清空</button>
+                </div>
+            </div>
+            <p class="muted">
+                格式：600 个整数，取值 0–701，用逗号、空格或换行分隔。
+                仅校验格式/范围，不验证数据来源真实性；通过校验不代表是真实轨道电路数据。
+            </p>
+            <textarea id="manual-input" class="manual-input" rows="4"
+                placeholder="例如：451,450,451,450,...（共 600 个）"></textarea>
+            <div id="manual-info" class="sample-info">
+                还没有手动输入。粘贴 600 个数后点“校验并发送”。
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>串口日志</h2>
+                <button id="btn-clear" class="secondary">清空日志</button>
+            </div>
+            <pre id="log" class="log"></pre>
+        </section>
+    </main>
+
+    <footer>
+        <p>Tiny MLP · ZPW-2000A 课程设计</p>
+    </footer>
+
+    <script src="/app.js"></script>
+</body>
+</html>

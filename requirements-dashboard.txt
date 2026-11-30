@@ -1,0 +1,3 @@
+# Dashboard-only runtime: Python + pyserial.
+# No numpy/pandas/sklearn/torch needed for the web monitor.
+pyserial==3.5

@@ -1,0 +1,15 @@
+Full C consistency test
+  file      : models/test_set_full.bin
+  magic     : MLPT
+  samples   : 10500
+  features  : 600
+  classes   : 7
+
+Results
+  read errors                 : 0
+  explicit vs Python          : mismatch 0/10500, max|dlogit| 1.430511e-05
+  folded   vs Python          : mismatch 0/10500, max|dlogit| 7.672608e-05
+  explicit vs folded          : argmax mismatch 0, max|dlogit| 7.653236e-05
+  true-label errors (info)    : explicit 0/10500, folded 0/10500
+
+  RESULT: PASS

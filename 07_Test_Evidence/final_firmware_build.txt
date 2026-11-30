@@ -1,0 +1,132 @@
+
+[2026-11-30] 使用自写 MIT UC1701 驱动重新构建：
+  IAR EWARM 8.30.1.114, TM4C123GH6PM
+  0 errors, 6 warnings
+  code 9,220 B / readonly data 56,236 B / readwrite data 14,754 B
+  Flash 合计 65,456 B (63.9 KiB), SRAM 14,754 B (14.4 KiB)
+  板子已烧录，UART PING/PONG 与 DATA/RX 验证通过；LCD 需肉眼确认。
+  以下为替换驱动前的历史构建日志，保留作对照。
+
+
+     IAR銈炽優銉炽儔銉┿偆銉炽儞銉儔銉︺兗銉嗐偅銉儐銈?V8.1.0.5521
+     Copyright 2002-2018 IAR Systems AB.
+
+妲嬫垚 workspace - Debug 銈掋儞銉儔涓?
+銉撱儷銉夈儎銉兗銈掓洿鏂颁腑...
+<T>\01_Firmware_IAR\Debug\Obj\bsp.o
+<T>\01_Firmware_IAR\Debug\Obj\delay.o
+<T>\01_Firmware_IAR\Debug\Obj\main.o
+<T>\01_Firmware_IAR\Debug\Obj\model_inference.o
+<T>\01_Firmware_IAR\Debug\Obj\startup_tm4c.o
+<T>\01_Firmware_IAR\Debug\Obj\uc1701.o
+<T>\01_Firmware_IAR\Debug\List\workspace.map
+<T>\01_Firmware_IAR\Debug\Exe\workspace.out
+
+8 鍊嬨伄銉曘偂銈ゃ儷銈掑墛闄ゃ仐銇俱仐銇熴€?
+銉撱儷銉夈儎銉兗銈掓洿鏂颁腑...
+
+bsp.c 
+iccarm.exe <T>\01_Firmware_IAR\bsp.c -o <T>\01_Firmware_IAR\Debug\Obj --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config D:\IAR\arm\inc\c\DLib_Config_Normal.h -I C:\ti\TivaWare_C_Series-2.1.4.178\inc\ -I C:\ti\TivaWare_C_Series-2.1.4.178\driverlib\ -Ol -I D:\IAR\arm\CMSIS\Core\Include\ -I D:\IAR\arm\CMSIS\DSP\Include\
+
+   IAR ANSI C/C++ Compiler V8.30.1.114/W32 for ARM
+   Copyright 1999-2018 IAR Systems AB.
+   PC-locked license - IAR Embedded Workbench for ARM
+C:\ti\TivaWare_C_Series-2.1.4.178\inc\hw_memmap.h(49) : 銉兗銉嬨兂銈癧Pa181]: incompatible redefinition of macro "FLASH_BASE" (declared <SRCREF line=1105 file="<T>\01_Firmware_IAR\tm4c_cmsis.h">at line 1105 of "<T>\01_Firmware_IAR\tm4c_cmsis.h"</SRCREF>)
+C:\ti\TivaWare_C_Series-2.1.4.178\inc\hw_memmap.h(145) : 銉兗銉嬨兂銈癧Pa181]: incompatible redefinition of macro "ITM_BASE" (declared <SRCREF line=1552 file="D:\IAR\arm\CMSIS\Core\Include\core_cm4.h">at line 1552 of "D:\IAR\arm\CMSIS\Core\Include\core_cm4.h"</SRCREF>)
+C:\ti\TivaWare_C_Series-2.1.4.178\inc\hw_memmap.h(146) : 銉兗銉嬨兂銈癧Pa181]: incompatible redefinition of macro "DWT_BASE" (declared <SRCREF line=1553 file="D:\IAR\arm\CMSIS\Core\Include\core_cm4.h">at line 1553 of "D:\IAR\arm\CMSIS\Core\Include\core_cm4.h"</SRCREF>)
+C:\ti\TivaWare_C_Series-2.1.4.178\inc\hw_memmap.h(148) : 銉兗銉嬨兂銈癧Pa181]: incompatible redefinition of macro "NVIC_BASE" (declared <SRCREF line=1557 file="D:\IAR\arm\CMSIS\Core\Include\core_cm4.h">at line 1557 of "D:\IAR\arm\CMSIS\Core\Include\core_cm4.h"</SRCREF>)
+ 
+ 80 bytes of CODE memory
+  1 byte  of DATA memory
+
+Errors: none
+Warnings: 4
+
+delay.c 
+iccarm.exe <T>\01_Firmware_IAR\delay.c -o <T>\01_Firmware_IAR\Debug\Obj --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config D:\IAR\arm\inc\c\DLib_Config_Normal.h -I C:\ti\TivaWare_C_Series-2.1.4.178\inc\ -I C:\ti\TivaWare_C_Series-2.1.4.178\driverlib\ -Ol -I D:\IAR\arm\CMSIS\Core\Include\ -I D:\IAR\arm\CMSIS\DSP\Include\
+
+   IAR ANSI C/C++ Compiler V8.30.1.114/W32 for ARM
+   Copyright 1999-2018 IAR Systems AB.
+   PC-locked license - IAR Embedded Workbench for ARM
+<T>\01_Firmware_IAR\delay.c(11) : 銉兗銉嬨兂銈癧Pa082]: undefined behavior: the order of volatile accesses is undefined in this statement
+ 
+ 28 bytes of CODE memory
+
+Errors: none
+Warnings: 1
+
+main.c 
+iccarm.exe <T>\01_Firmware_IAR\main.c -o <T>\01_Firmware_IAR\Debug\Obj --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config D:\IAR\arm\inc\c\DLib_Config_Normal.h -I C:\ti\TivaWare_C_Series-2.1.4.178\inc\ -I C:\ti\TivaWare_C_Series-2.1.4.178\driverlib\ -Ol -I D:\IAR\arm\CMSIS\Core\Include\ -I D:\IAR\arm\CMSIS\DSP\Include\
+
+   IAR ANSI C/C++ Compiler V8.30.1.114/W32 for ARM
+   Copyright 1999-2018 IAR Systems AB.
+   PC-locked license - IAR Embedded Workbench for ARM
+<T>\01_Firmware_IAR\main.c(492) : 銉兗銉嬨兂銈癧Pa082]: undefined behavior: the order of volatile accesses is undefined in this statement
+ 
+  2 818 bytes of CODE  memory
+ 15 353 bytes of CONST memory
+ 10 653 bytes of DATA  memory
+
+Errors: none
+Warnings: 1
+
+model_inference.c 
+iccarm.exe <T>\01_Firmware_IAR\model_inference.c -o <T>\01_Firmware_IAR\Debug\Obj --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config D:\IAR\arm\inc\c\DLib_Config_Normal.h -I C:\ti\TivaWare_C_Series-2.1.4.178\inc\ -I C:\ti\TivaWare_C_Series-2.1.4.178\driverlib\ -Ol -I D:\IAR\arm\CMSIS\Core\Include\ -I D:\IAR\arm\CMSIS\DSP\Include\
+
+   IAR ANSI C/C++ Compiler V8.30.1.114/W32 for ARM
+   Copyright 1999-2018 IAR Systems AB.
+   PC-locked license - IAR Embedded Workbench for ARM
+ 
+    516 bytes of CODE  memory
+ 38 940 bytes of CONST memory
+
+Errors: none
+Warnings: none
+
+startup_tm4c.c 
+iccarm.exe <T>\01_Firmware_IAR\startup_tm4c.c -o <T>\01_Firmware_IAR\Debug\Obj --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config D:\IAR\arm\inc\c\DLib_Config_Normal.h -I C:\ti\TivaWare_C_Series-2.1.4.178\inc\ -I C:\ti\TivaWare_C_Series-2.1.4.178\driverlib\ -Ol -I D:\IAR\arm\CMSIS\Core\Include\ -I D:\IAR\arm\CMSIS\DSP\Include\
+
+   IAR ANSI C/C++ Compiler V8.30.1.114/W32 for ARM
+   Copyright 1999-2018 IAR Systems AB.
+   PC-locked license - IAR Embedded Workbench for ARM
+ 
+  84 bytes of CODE  memory
+ 188 bytes of CONST memory
+
+Errors: none
+Warnings: none
+
+uc1701.c 
+iccarm.exe <T>\01_Firmware_IAR\uc1701.c -o <T>\01_Firmware_IAR\Debug\Obj --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config D:\IAR\arm\inc\c\DLib_Config_Normal.h -I C:\ti\TivaWare_C_Series-2.1.4.178\inc\ -I C:\ti\TivaWare_C_Series-2.1.4.178\driverlib\ -Ol -I D:\IAR\arm\CMSIS\Core\Include\ -I D:\IAR\arm\CMSIS\DSP\Include\
+
+   IAR ANSI C/C++ Compiler V8.30.1.114/W32 for ARM
+   Copyright 1999-2018 IAR Systems AB.
+   PC-locked license - IAR Embedded Workbench for ARM
+ 
+ 1 246 bytes of CODE memory
+ 1 521 bytes of DATA memory
+
+Errors: none
+Warnings: none
+
+銉兂銈腑
+ilinkarm.exe <T>\01_Firmware_IAR\Debug\Obj\bsp.o <T>\01_Firmware_IAR\Debug\Obj\delay.o <T>\01_Firmware_IAR\driverlib.a <T>\01_Firmware_IAR\Debug\Obj\main.o <T>\01_Firmware_IAR\Debug\Obj\model_inference.o <T>\01_Firmware_IAR\Debug\Obj\startup_tm4c.o <T>\01_Firmware_IAR\Debug\Obj\uc1701.o --no_out_extension -o <T>\01_Firmware_IAR\Debug\Exe\workspace.out --map <T>\01_Firmware_IAR\Debug\List\workspace.map --config D:\IAR\arm\config\linker\TexasInstruments\TM4C123GH6.icf --semihosting --entry __iar_program_start --vfe --text_out locale
+
+   IAR ELF Linker V8.30.1.114/W32 for ARM
+   Copyright 2007-2018 IAR Systems AB.
+銉兗銉嬨兂銈癧Lt009]: Inconsistent wchar_t size
+            gpio.o(driverlib.a) and 6 other objects have wchar_t size 16 bits
+            bsp.o and 25 other objects, some of them in dl7M_tln.a and 11 other libraries have wchar_t size 32 bits
+
+   9 260 bytes of readonly  code memory
+  55 541 bytes of readonly  data memory
+  16 274 bytes of readwrite data memory
+
+Errors: none
+Warnings: 1
+
+Link time:   0.08 (CPU)   0.09 (elapsed)
+
+銈ㄣ儵銉笺伄鍚堣▓鏁? 0
+銉兗銉嬨兂銈般伄鍚堣▓鏁? 7
+

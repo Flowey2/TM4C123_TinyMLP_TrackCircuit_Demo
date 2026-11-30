@@ -1,0 +1,20 @@
+{
+  "binary": "models/test_set_degraded.bin",
+  "n_samples": 2500,
+  "n_per_condition": 500,
+  "conditions": [
+    "gaussian_sigma_100",
+    "dropout_70_mean",
+    "dropout_90_mean",
+    "all_zeros",
+    "all_701"
+  ],
+  "python_accuracy_by_condition": {
+    "gaussian_sigma_100": 0.998,
+    "dropout_70_mean": 0.988,
+    "dropout_90_mean": 0.934,
+    "all_zeros": 0.164,
+    "all_701": 0.14
+  },
+  "note": "Used for C/Python consistency on degraded/boundary inputs; do not tune on this set."
+}

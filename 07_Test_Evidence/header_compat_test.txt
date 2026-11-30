@@ -1,0 +1,30 @@
+TM4C123 CMSIS header compatibility test
+Date: 2026-11-30
+Toolchain: IAR EWARM 8.30.1.114
+Device: TM4C123GH6PM
+
+A. Original header (backup, not distributed)
+  File: original_tm4c_cmsis_20261130/tm4c_cmsis.h (64,456 bytes)
+  Build: 0 errors, 7 warnings
+  code:            9,220 B
+  readonly data:  56,236 B
+  readwrite data: 14,754 B
+  Flash:          65,456 B
+  SRAM:           14,754 B
+  Flash/run:      PING -> PONG
+
+B. Minimal MIT header (this repository)
+  Files: tm4c_irq.h + tm4c_cmsis.h wrapper
+  Build: 0 errors, 6 warnings
+  code:            9,220 B
+  readonly data:  56,236 B
+  readwrite data: 14,754 B
+  Flash:          65,456 B
+  SRAM:           14,754 B
+  Flash/run:      PING -> PONG
+  Model test:     PC pred=4, MCU pred=4, pmax=100.0, status=FAULT
+
+Result:
+  Both header versions build and run.
+  Memory layout is identical.
+  The board was left flashed with the minimal-header build.

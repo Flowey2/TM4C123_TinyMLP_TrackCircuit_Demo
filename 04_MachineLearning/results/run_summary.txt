@@ -1,0 +1,62 @@
+Tiny MLP 600 -> 16 -> 7
+============================================================
+标签映射状态: provisional
+类别名称按论文 Table 2 顺序推定；块边界和每类样本数与论文一致，但故障名称映射尚未得到独立验证。
+
+数据:
+  train      : 15,750
+  validation : 1,750
+  test       : 10,500
+  features   : 600
+
+训练:
+  seed           : 42
+  best epoch     : 46
+  epochs run     : 66
+  best val loss  : 0.000060
+  train seconds  : 27.24
+
+测试集:
+  accuracy       : 1.000000
+  macro precision: 1.000000
+  macro recall   : 1.000000
+  macro F1       : 1.000000
+
+资源:
+  parameters          : 9,735
+  float32 weights     : 38.0 KiB
+  + explicit norm     : 4.7 KiB
+  编译后 const (显式) : 42.7 KiB
+  编译后 const (折叠) : 38.0 KiB
+  头文件源文本        : 163.1 KiB（不是 Flash 占用）
+  SRAM 估算           : 2.5 KiB + 栈（< 4 KiB）
+  MACs/inference      : 9,712
+  est. @80MHz         : 0.121 ms (1 MAC/cycle 理想上界；实际约 0.2–0.5 ms)
+
+导出一致性:
+  explicit norm  : max |diff| = 9.537e-07
+  folded norm    : max |diff| = 6.676e-06
+
+噪声鲁棒性（3000 条测试样本）:
+  clean              : acc 1.0000, maxprob 0.9999, energy -10.60
+  gaussian sigma=100 : acc 0.9967, maxprob 0.9961, energy -9.68
+  dropout 70%        : acc 0.9923, maxprob 0.8338, energy -3.30
+  dropout 90%        : acc 0.9400, maxprob 0.3583, energy -2.09
+  说明: 干净输入下 softmax 极度自信，黄灯阈值不能只用 maxprob；建议用 energy/margin + 加噪验证集校准。
+Python/CPU 推理（仅参考）:
+  batch=1        : 0.063 ms
+  batch=10500 : 6.5 ms
+
+文件:
+  models/best_model.pth
+  models/model_weights.h
+  models/test_vectors.h
+  models/normalization.npz
+  models/model_folded.npz
+  results/training_curve.png
+  results/confusion_matrix.png
+  results/per_class_f1.png
+  results/classification_report.txt
+  results/metrics.json
+  results/noise_robustness.csv / .png
+  results/test_predictions.csv / .npz

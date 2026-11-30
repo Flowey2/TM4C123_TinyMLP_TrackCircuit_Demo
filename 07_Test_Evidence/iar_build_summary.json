@@ -1,0 +1,28 @@
+{
+  "toolchain": "IAR EWARM 8.30.1.114",
+  "device": "TM4C123GH6PM",
+  "tivaware": "C:/ti/TivaWare_C_Series-2.1.4.178",
+  "final": {
+    "code": 9220,
+    "ro_data": 56236,
+    "rw_data_total": 14754,
+    "cstack": 4096,
+    "errors": 0,
+    "warnings": 6
+  },
+  "flash_used_bytes": 65456,
+  "flash_used_kib": 63.921875,
+  "flash_percent_of_256kib": 24.969482,
+  "ram_used_bytes": 14754,
+  "ram_used_kib": 14.408203,
+  "ram_percent_of_32kib": 45.025635,
+  "verified": [
+    "PING/PONG",
+    "STOP/ACK",
+    "START/ACK",
+    "DATA/RX",
+    "BADSUM/ERR",
+    "BEEP/ACK"
+  ],
+  "notes": "Final folder build with MIT UC1701 driver and minimal tm4c_irq.h; both old/new header builds verified; board flashed with new header; PING/PONG and DATA/RX verified."
+}

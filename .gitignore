@@ -1,0 +1,28 @@
+# 大体积本地运行时：不建议提交到普通 Git 仓库
+# 需要时用 requirements.txt 安装，或作为 Release 附件分发
+03_Python_Runtime/
+08_VSCodium/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# 本机运行日志（保留 README）
+09_Logs/*.txt
+!09_Logs/README.md
+
+# 编辑器/系统
+Thumbs.db
+.DS_Store
+.idea/
+
+# 临时构建产物（保留 prebuilt/ 和 Test_Evidence 里的证据文件）
+Debug/
+04_MachineLearning/models/test_set_*.bin
+
+# 本地打包的 Release 大文件（不要进 Git）
+/*.zip
+/release_assets/

@@ -1,0 +1,11 @@
+DejaVu Sans Mono is used to generate the 8x16 ASCII bitmap table in
+01_Firmware_IAR/uc1701_font_ascii.h.
+
+The DejaVu fonts are based on the Bitstream Vera Fonts and are distributed
+under a permissive license (Bitstream Vera Fonts Copyright / DejaVu changes).
+See:
+  https://dejavu-fonts.github.io/License.html
+  https://www.gnome.org/fonts/
+
+Only the generated bitmap table is included; the font file itself is not
+redistributed.

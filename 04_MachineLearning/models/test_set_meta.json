@@ -1,0 +1,48 @@
+{
+  "binary": "models/test_set_full.bin",
+  "magic": "MLPT",
+  "n_samples": 10500,
+  "n_features": 600,
+  "n_classes": 7,
+  "record_bytes": 2432,
+  "endianness": "little-endian",
+  "label_mapping_status": "provisional",
+  "python_checks": [
+    {
+      "name": "numpy_explicit_vs_torch",
+      "max_abs_diff": 1.9073486328125e-06,
+      "mean_abs_diff": 1.4227501310415391e-07,
+      "argmax_mismatch": 0,
+      "n": 10500
+    },
+    {
+      "name": "numpy_folded_vs_torch",
+      "max_abs_diff": 4.6133995056152344e-05,
+      "mean_abs_diff": 4.2225406104989816e-06,
+      "argmax_mismatch": 0,
+      "n": 10500
+    },
+    {
+      "name": "numpy_folded_vs_explicit",
+      "max_abs_diff": 4.607439041137695e-05,
+      "mean_abs_diff": 4.224033546051942e-06,
+      "argmax_mismatch": 0,
+      "n": 10500
+    }
+  ],
+  "degraded_binary": "models/test_set_degraded.bin",
+  "degraded_conditions": [
+    "gaussian_sigma_100",
+    "dropout_70_mean",
+    "dropout_90_mean",
+    "all_zeros",
+    "all_701"
+  ],
+  "degraded_python_accuracy": {
+    "gaussian_sigma_100": 0.998,
+    "dropout_70_mean": 0.988,
+    "dropout_90_mean": 0.934,
+    "all_zeros": 0.164,
+    "all_701": 0.14
+  }
+}

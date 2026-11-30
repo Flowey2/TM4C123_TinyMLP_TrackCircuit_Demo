@@ -1,0 +1,10 @@
+# Tiny MLP 训练/导出依赖（Python 3.14，Windows x64）
+# 安装到嵌入式运行时：
+#   C:\Python314\python.exe -m pip install --target ..\03_Python_Runtime\Lib\site-packages -r requirements.txt --only-binary=:all:
+# 当前 03_Python_Runtime 中实测通过的版本：
+numpy==2.4.3
+pandas==3.0.0
+scikit-learn==1.9.0
+scipy==1.17.0
+matplotlib==3.10.8
+torch==2.10.0

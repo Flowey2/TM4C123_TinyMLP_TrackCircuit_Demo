@@ -1,0 +1,106 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "启动网页监控台",
+            "type": "process",
+            "command": "${workspaceFolder}\\03_Python_Runtime\\python.exe",
+            "args": [
+                "02_Python_Monitor\\run_dashboard.py"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "启动网页监控台（不自动开浏览器）",
+            "type": "process",
+            "command": "${workspaceFolder}\\03_Python_Runtime\\python.exe",
+            "args": [
+                "02_Python_Monitor\\run_dashboard.py",
+                "--no-browser"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "打开监控网页",
+            "type": "process",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "start",
+                "http://127.0.0.1:8000/"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "检查嵌入式 Python 版本",
+            "type": "process",
+            "command": "${workspaceFolder}\\03_Python_Runtime\\python.exe",
+            "args": [
+                "--version"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "生成网页测试样本（嵌入式 Python）",
+            "type": "process",
+            "command": "${workspaceFolder}\\03_Python_Runtime\\python.exe",
+            "args": [
+                "04_MachineLearning\\src\\export_web_samples.py"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "机器学习环境自检",
+            "type": "process",
+            "command": "${workspaceFolder}\\03_Python_Runtime\\python.exe",
+            "args": [
+                "04_MachineLearning\\src\\check_env.py"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}

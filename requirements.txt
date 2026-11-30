@@ -1,0 +1,4 @@
+# 完整 Python 依赖（网页监控台 + 机器学习）
+# 建议 Python 3.14 x64；如果使用仓库自带的 03_Python_Runtime，则已预装。
+pyserial==3.5
+-r 04_MachineLearning/requirements.txt

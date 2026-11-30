@@ -1,0 +1,19 @@
+Portable model_inference smoke test
+Model: 600 -> 16 -> 7
+Vectors: 10
+
+sample  0 | label 0 | pred 0 | p_max 0.999956 | max|dlogit| 1.478195e-05 | OK
+sample  1 | label 1 | pred 1 | p_max 0.999963 | max|dlogit| 5.505979e-06 | OK
+sample  2 | label 2 | pred 2 | p_max 0.999987 | max|dlogit| 2.416968e-05 | OK
+sample  3 | label 3 | pred 3 | p_max 0.999972 | max|dlogit| 1.811981e-05 | OK
+sample  4 | label 4 | pred 4 | p_max 0.999970 | max|dlogit| 1.335144e-05 | OK
+sample  5 | label 5 | pred 5 | p_max 0.999896 | max|dlogit| 2.670288e-05 | OK
+sample  6 | label 6 | pred 6 | p_max 0.999837 | max|dlogit| 3.427267e-05 | OK
+sample  7 | label 4 | pred 4 | p_max 0.999970 | max|dlogit| 5.006790e-06 | OK
+sample  8 | label 0 | pred 0 | p_max 0.999956 | max|dlogit| 1.358986e-05 | OK
+sample  9 | label 5 | pred 5 | p_max 0.999894 | max|dlogit| 4.711747e-05 | OK
+
+Summary
+  classification agreement: 10/10
+  max |C - Python| logit : 4.711747e-05
+  RESULT: PASS

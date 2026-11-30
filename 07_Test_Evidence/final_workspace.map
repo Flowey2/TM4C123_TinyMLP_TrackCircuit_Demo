@@ -1,0 +1,509 @@
+###############################################################################
+#
+# IAR ELF Linker V8.30.1.114/W32 for ARM                  30/Nov/2026  19:48:22
+# Copyright 2007-2018 IAR Systems AB.
+#
+#    Output file  =  
+#        <T>\Debug\Exe\workspace.out
+#    Map file     =  
+#        <T>\Debug\List\workspace.map
+#    Command line =  
+#        -f <TEMP>\EW9C76.tmp
+#        (<T>\Debug\Obj\bsp.o
+#        <T>\Debug\Obj\delay.o
+#        <T>\driverlib.a
+#        <T>\Debug\Obj\main.o
+#        <T>\Debug\Obj\model_inference.o
+#        <T>\Debug\Obj\startup_tm4c.o
+#        <T>\Debug\Obj\uc1701.o
+#        --no_out_extension -o
+#        <T>\Debug\Exe\workspace.out
+#        --map
+#        <T>\Debug\List\workspace.map
+#        --config D:\IAR\arm\config\linker\TexasInstruments\TM4C123GH6.icf
+#        --semihosting --entry __iar_program_start --vfe --text_out locale)
+#
+###############################################################################
+
+*******************************************************************************
+*** MESSAGES
+***
+
+Warning[Lt009]: Inconsistent wchar_t size
+            gpio.o(driverlib.a) and 6 other objects have wchar_t size 16 bits
+            bsp.o and 25 other objects, some of them in dl7M_tln.a and 11 other
+                      libraries have wchar_t size 32 bits
+
+
+*******************************************************************************
+*** RUNTIME MODEL ATTRIBUTES
+***
+
+CppFlavor       = *
+__SystemLibrary = DLib
+__dlib_version  = 6
+
+
+*******************************************************************************
+*** HEAP SELECTION
+***
+
+The basic heap was selected because no calls to memory allocation
+functions were found in the application outside of system library
+functions, and there are calls to deallocation functions in the
+application.
+
+
+*******************************************************************************
+*** PLACEMENT SUMMARY
+***
+
+"A0":  place at 0x0 { ro section .intvec };
+"P1":  place in [from 0x0 to 0x3'ffff] { ro };
+define block CSTACK with size = 4K, alignment = 8 { };
+define block HEAP with size = 8K, alignment = 8 { };
+"P2":  place in [from 0x2000'0000 to 0x2000'7fff] {
+          rw, block CSTACK, block HEAP };
+initialize by copy { rw };
+
+  Section            Kind         Address    Size  Object
+  -------            ----         -------    ----  ------
+"A0":                                        0x80
+  .intvec            const            0x0    0x80  startup_tm4c.o [1]
+                                   - 0x80    0x80
+
+"P1":                                      0xff30
+  .rodata            const           0x80  0x9600  model_inference.o [1]
+  .text              ro code       0x9680   0xb18  main.o [1]
+  .text              ro code       0xa198   0x280  gpio.o [3]
+  .text              ro code       0xa418   0x2e4  sysctl.o [3]
+  .text              ro code       0xa6fc    0x92  pwm.o [3]
+  .text              ro code       0xa78e    0x3a  zero_init3.o [5]
+  .text              ro code       0xa7c8    0xd6  uart.o [3]
+  .text              ro code       0xa89e     0xa  xsprout.o [2]
+  .text              ro code       0xa8a8    0x84  interrupt.o [3]
+  .text              ro code       0xa92c    0x40  sprintf.o [2]
+  .text              ro code       0xa96c   0x1e4  model_inference.o [1]
+  .text              ro code       0xab50   0x34a  uc1701.o [1]
+  .text              ro code       0xae9c   0x174  iar_Stoulx.o [2]
+  .text              ro code       0xb010    0x82  iar_Stolx.o [2]
+  .text              ro code       0xb094    0x42  strcmp_unaligned.o [5]
+  .text              ro code       0xb0d6    0x28  strncmp.o [2]
+  .text              ro code       0xb100     0x8  cpu.o [3]
+  .text              ro code       0xb108   0x4d0  xprintfsmall_nomb.o [2]
+  .text              ro code       0xb5d8    0x5a  expf.o [4]
+  .text              ro code       0xb634    0xc0  logf.o [4]
+  .text              ro code       0xb6f4    0x58  ssi.o [3]
+  .text              ro code       0xb74c    0x58  memchr.o [5]
+  .text              ro code       0xb7a4    0x16  strchr.o [5]
+  .text              ro code       0xb7bc    0x40  xfail_s.o [2]
+  .text              ro code       0xb7fc    0x36  strlen.o [5]
+  .text              ro code       0xb834    0xde  xexpf.o [4]
+  .text              ro code       0xb912     0x6  abort.o [2]
+  .text              ro code       0xb918    0x14  exit.o [6]
+  .rodata            const         0xb92c   0x960  main.o [1]
+  .rodata            const         0xc28c   0x960  main.o [1]
+  .rodata            const         0xcbec   0x960  main.o [1]
+  .rodata            const         0xd54c   0x960  main.o [1]
+  .rodata            const         0xdeac   0x960  main.o [1]
+  .rodata            const         0xe80c   0x960  main.o [1]
+  .rodata            const         0xf16c   0x5f0  uc1701.o [1]
+  .rodata            const         0xf75c   0x1c0  model_inference.o [1]
+  .rodata            const         0xf91c   0x140  main.o [1]
+  .text              ro code       0xfa5c    0x54  startup_tm4c.o [1]
+  .text              ro code       0xfab0    0x50  bsp.o [1]
+  .rodata            const         0xfb00    0x4c  main.o [1]
+  .rodata            const         0xfb4c    0x44  logf.o [4]
+  .rodata            const         0xfb90    0x44  xexpf.o [4]
+  .rodata            const         0xfbd4    0x40  model_inference.o [1]
+  .rodata            const         0xfc14    0x3c  main.o [1]
+  Initializer bytes  const         0xfc50    0x34  <for P2-1>
+  .text              ro code       0xfc84    0x2c  copy_init3.o [5]
+  .text              ro code       0xfcb0    0x28  data_init.o [5]
+  .text              ro code       0xfcd8    0x22  fpinit_M.o [4]
+  .iar.init_table    const         0xfcfc    0x24  - Linker created -
+  .text              ro code       0xfd20    0x1e  cmain.o [5]
+  .text              ro code       0xfd3e     0x4  low_level_init.o [2]
+  .text              ro code       0xfd42     0x4  exit.o [2]
+  .text              ro code       0xfd48     0xa  cexit.o [5]
+  .rodata            const         0xfd54    0x1c  main.o [1]
+  .rodata            const         0xfd70    0x1c  model_inference.o [1]
+  .rodata            const         0xfd8c    0x18  main.o [1]
+  .rodata            const         0xfda4    0x14  main.o [1]
+  .rodata            const         0xfdb8    0x10  main.o [1]
+  .rodata            const         0xfdc8    0x10  main.o [1]
+  .rodata            const         0xfdd8    0x10  main.o [1]
+  .rodata            const         0xfde8    0x10  main.o [1]
+  .rodata            const         0xfdf8    0x10  main.o [1]
+  .rodata            const         0xfe08    0x10  main.o [1]
+  .rodata            const         0xfe18     0xc  main.o [1]
+  .rodata            const         0xfe24     0xc  main.o [1]
+  .rodata            const         0xfe30     0xc  main.o [1]
+  .rodata            const         0xfe3c     0xc  main.o [1]
+  .rodata            const         0xfe48     0xc  main.o [1]
+  .rodata            const         0xfe54     0xc  main.o [1]
+  .rodata            const         0xfe60     0xc  main.o [1]
+  .rodata            const         0xfe6c     0xc  main.o [1]
+  .rodata            const         0xfe78     0xc  main.o [1]
+  .rodata            const         0xfe84     0xc  main.o [1]
+  .rodata            const         0xfe90     0xc  main.o [1]
+  .rodata            const         0xfe9c     0xc  startup_tm4c.o [1]
+  .rodata            const         0xfea8     0xc  startup_tm4c.o [1]
+  .rodata            const         0xfeb4     0xc  startup_tm4c.o [1]
+  .rodata            const         0xfec0     0xc  startup_tm4c.o [1]
+  .text              ro code       0xfecc     0xc  cstartup_M.o [5]
+  .rodata            const         0xfed8     0x8  main.o [1]
+  .rodata            const         0xfee0     0x8  main.o [1]
+  .rodata            const         0xfee8     0x8  main.o [1]
+  .rodata            const         0xfef0     0x8  main.o [1]
+  .rodata            const         0xfef8     0x8  main.o [1]
+  .rodata            const         0xff00     0x8  main.o [1]
+  .rodata            const         0xff08     0x8  main.o [1]
+  .rodata            const         0xff10     0x8  main.o [1]
+  .rodata            const         0xff18     0x8  main.o [1]
+  .rodata            const         0xff20     0x8  main.o [1]
+  .rodata            const         0xff28     0x8  main.o [1]
+  .rodata            const         0xff30     0x8  main.o [1]
+  .rodata            const         0xff38     0x8  main.o [1]
+  .rodata            const         0xff40     0x8  main.o [1]
+  .rodata            const         0xff48     0x8  main.o [1]
+  .rodata            const         0xff50     0x8  main.o [1]
+  .rodata            const         0xff58     0x8  main.o [1]
+  .rodata            const         0xff60     0x8  main.o [1]
+  .rodata            const         0xff68     0x8  main.o [1]
+  .rodata            const         0xff70     0x8  main.o [1]
+  .rodata            const         0xff78     0x8  main.o [1]
+  .rodata            const         0xff80     0x8  main.o [1]
+  .rodata            const         0xff88     0x8  main.o [1]
+  .rodata            const         0xff90     0x8  main.o [1]
+  .rodata            const         0xff98     0x8  main.o [1]
+  .rodata            const         0xffa0     0x8  main.o [1]
+  .rodata            const         0xffa8     0x8  startup_tm4c.o [1]
+  .rodata            const         0xffb0     0x0  zero_init3.o [5]
+  .rodata            const         0xffb0     0x0  copy_init3.o [5]
+                                 - 0xffb0  0xff30
+
+"P2", part 1 of 3:                           0x34
+  P2-1                        0x2000'0000    0x33  <Init block>
+    .data            inited   0x2000'0000    0x18  main.o [1]
+    .data            inited   0x2000'0018    0x18  main.o [1]
+    .data            inited   0x2000'0030     0x1  bsp.o [1]
+    .data            inited   0x2000'0031     0x1  main.o [1]
+    .data            inited   0x2000'0032     0x1  main.o [1]
+                            - 0x2000'0033    0x33
+
+"P2", part 2 of 3:                         0x2970
+  .bss               zero     0x2000'0034  0x1000  main.o [1]
+  .bss               zero     0x2000'1034  0x1000  main.o [1]
+  .bss               zero     0x2000'2034   0x960  main.o [1]
+  .bss               zero     0x2000'2994     0x4  main.o [1]
+  .bss               zero     0x2000'2998     0x4  xfail_s.o [2]
+  .bss               zero     0x2000'299c     0x2  main.o [1]
+  .bss               zero     0x2000'299e     0x2  main.o [1]
+  .bss               zero     0x2000'29a0     0x2  main.o [1]
+  .bss               zero     0x2000'29a2     0x1  main.o [1]
+                            - 0x2000'29a3  0x296f
+
+"P2", part 3 of 3:                         0x1000
+  CSTACK                      0x2000'29a8  0x1000  <Block>
+    CSTACK           uninit   0x2000'29a8  0x1000  <Block tail>
+                            - 0x2000'39a8  0x1000
+
+Unused ranges:
+
+         From           To      Size
+         ----           --      ----
+       0xffb0     0x3'ffff  0x3'0050
+  0x2000'29a4  0x2000'29a7       0x4
+  0x2000'39a8  0x2000'7fff    0x4658
+
+
+*******************************************************************************
+*** INIT TABLE
+***
+
+          Address      Size
+          -------      ----
+Zero (__iar_zero_init3)
+    1 destination range, total size 0x296f:
+          0x2000'0034  0x296f
+
+Copy (__iar_copy_init3)
+    1 source range, total size 0x34 (101% of destination):
+               0xfc50    0x34
+    1 destination range, total size 0x33:
+          0x2000'0000    0x33
+
+
+
+*******************************************************************************
+*** MODULE SUMMARY
+***
+
+    Module               ro code  ro data  rw data
+    ------               -------  -------  -------
+command line/config:
+    ----------------------------------------------
+    Total:
+
+<T>\Debug\Obj: [1]
+    bsp.o                     80        1        1
+    main.o                 2 840   15 414   10 653
+    model_inference.o        484   38 940
+    startup_tm4c.o            84      184
+    uc1701.o                 842    1 520
+    ----------------------------------------------
+    Total:                 4 330   56 059   10 654
+
+dl7M_tln.a: [2]
+    abort.o                    6
+    exit.o                     4
+    iar_Stolx.o              130
+    iar_Stoulx.o             372
+    low_level_init.o           4
+    sprintf.o                 64
+    strncmp.o                 40
+    xfail_s.o                 64                 4
+    xprintfsmall_nomb.o    1 232
+    xsprout.o                 10
+    ----------------------------------------------
+    Total:                 1 926                 4
+
+driverlib.a: [3]
+    cpu.o                      8
+    gpio.o                   640
+    interrupt.o              132
+    pwm.o                    146
+    ssi.o                     88
+    sysctl.o                 740
+    uart.o                   214
+    ----------------------------------------------
+    Total:                 1 968
+
+m7M_tls.a: [4]
+    expf.o                    90
+    fpinit_M.o                34
+    logf.o                   192       68
+    xexpf.o                  222       68
+    ----------------------------------------------
+    Total:                   538      136
+
+rt7M_tl.a: [5]
+    cexit.o                   10
+    cmain.o                   30
+    copy_init3.o              44
+    cstartup_M.o              12
+    data_init.o               40
+    memchr.o                  88
+    strchr.o                  22
+    strcmp_unaligned.o        66
+    strlen.o                  54
+    zero_init3.o              58
+    ----------------------------------------------
+    Total:                   424
+
+shb_l.a: [6]
+    exit.o                    20
+    ----------------------------------------------
+    Total:                    20
+
+    Gaps                      14        4
+    Linker created                     37    4 096
+--------------------------------------------------
+    Grand Total:           9 220   56 236   14 754
+
+
+*******************************************************************************
+*** ENTRY LIST
+***
+
+Entry                       Address    Size  Type      Object
+-----                       -------    ----  ----      ------
+.iar.init_table$$Base        0xfcfc           --   Gb  - Linker created -
+.iar.init_table$$Limit       0xfd20           --   Gb  - Linker created -
+?main                        0xfd21          Code  Gb  cmain.o [5]
+B1F                          0xfbd4    0x40  Data  Lc  model_inference.o [1]
+B2F                          0xfd70    0x1c  Data  Lc  model_inference.o [1]
+BOARD_VECTORS           0x2000'0018    0x18  Data  Lc  main.o [1]
+BOARD_VECTOR_0               0xb92c   0x960  Data  Lc  main.o [1]
+BOARD_VECTOR_1               0xc28c   0x960  Data  Lc  main.o [1]
+BOARD_VECTOR_2               0xcbec   0x960  Data  Lc  main.o [1]
+BOARD_VECTOR_3               0xd54c   0x960  Data  Lc  main.o [1]
+BOARD_VECTOR_4               0xdeac   0x960  Data  Lc  main.o [1]
+BOARD_VECTOR_5               0xe80c   0x960  Data  Lc  main.o [1]
+BOARD_VECTOR_NAMES      0x2000'0000    0x18  Data  Lc  main.o [1]
+BusFault_Handler             0xfa7b     0xa  Code  Gb  startup_tm4c.o [1]
+CPUcpsie                     0xb101     0x8  Code  Gb  cpu.o [3]
+CSTACK$$Base            0x2000'29a8           --   Gb  - Linker created -
+CSTACK$$Limit           0x2000'39a8          Data  Gb  - Linker created -
+Font_Name                    0xf91c   0x140  Data  Gb  main.o [1]
+GPIODirModeSet               0xa199    0x28  Code  Gb  gpio.o [3]
+GPIOPadConfigSet             0xa1c1    0xfe  Code  Gb  gpio.o [3]
+GPIOPinConfigure             0xa34b    0x38  Code  Gb  gpio.o [3]
+GPIOPinRead                  0xa2bf     0x6  Code  Gb  gpio.o [3]
+GPIOPinTypeGPIOInput         0xa2cf    0x14  Code  Gb  gpio.o [3]
+GPIOPinTypeGPIOOutput        0xa2e3     0xa  Code  Gb  gpio.o [3]
+GPIOPinTypePWM               0xa2ff    0x14  Code  Gb  gpio.o [3]
+GPIOPinTypeSSI               0xa31b    0x14  Code  Gb  gpio.o [3]
+GPIOPinTypeUART              0xa32f    0x14  Code  Gb  gpio.o [3]
+GPIOPinWrite                 0xa2c5     0x6  Code  Gb  gpio.o [3]
+HardFault_Handler            0xfa5d     0xa  Code  Gb  startup_tm4c.o [1]
+IntEnable                    0xa8b9    0x56  Code  Gb  interrupt.o [3]
+IntMasterEnable              0xa8a9     0x8  Code  Gb  interrupt.o [3]
+LoadInt                      0xb327    0x56  Code  Lc  xprintfsmall_nomb.o [2]
+MemManage_Handler            0xfa71     0xa  Code  Gb  startup_tm4c.o [1]
+NMI_Handler                  0xfa67     0xa  Code  Gb  startup_tm4c.o [1]
+PWMClockSet                  0xa779    0x10  Code  Gb  pwm.o [3]
+PWMGenConfigure              0xa6fd    0x2c  Code  Gb  pwm.o [3]
+PWMGenEnable                 0xa73d     0x6  Code  Gb  pwm.o [3]
+PWMGenPeriodSet              0xa729    0x14  Code  Gb  pwm.o [3]
+PWMOutputState               0xa767    0x12  Code  Gb  pwm.o [3]
+PWMPulseWidthSet             0xa743    0x1c  Code  Gb  pwm.o [3]
+Region$$Table$$Base          0xfcfc           --   Gb  - Linker created -
+Region$$Table$$Limit         0xfd20           --   Gb  - Linker created -
+SSIBusy                      0xb743     0xa  Code  Gb  ssi.o [3]
+SSIConfigSetExpClk           0xb6f5    0x38  Code  Gb  ssi.o [3]
+SSIDataPut                   0xb739     0xa  Code  Gb  ssi.o [3]
+SSIEnable                    0xb72d     0xc  Code  Gb  ssi.o [3]
+SysCtlClockGet               0xa535   0x110  Code  Gb  sysctl.o [3]
+SysCtlClockSet               0xa45d    0xd8  Code  Gb  sysctl.o [3]
+SysCtlDelay                  0xa455     0x8  Code  Gb  sysctl.o [3]
+SysCtlPeripheralEnable       0xa439     0x8  Code  Gb  sysctl.o [3]
+SysCtlPeripheralReady        0xa419     0x8  Code  Gb  sysctl.o [3]
+SysTick_Handler              0xfad1    0x20  Code  Gb  bsp.o [1]
+UART0_IRQHandler             0x9845    0x5a  Code  Gb  main.o [1]
+UARTCharGetNonBlocking       0xa873     0xe  Code  Gb  uart.o [3]
+UARTCharPut                  0xa881     0xa  Code  Gb  uart.o [3]
+UARTCharsAvail               0xa863     0x6  Code  Gb  uart.o [3]
+UARTConfigSetExpClk          0xa7c9    0x4c  Code  Gb  uart.o [3]
+UARTDisable                  0xa82f    0x1e  Code  Gb  uart.o [3]
+UARTEnable                   0xa815    0x1a  Code  Gb  uart.o [3]
+UARTFIFOEnable               0xa851     0xc  Code  Gb  uart.o [3]
+UARTIntClear                 0xa89b     0x4  Code  Gb  uart.o [3]
+UARTIntEnable                0xa88b     0x6  Code  Gb  uart.o [3]
+UARTIntStatus                0xa891     0xa  Code  Gb  uart.o [3]
+UC1701CharDispaly            0xadad    0x3a  Code  Gb  uc1701.o [1]
+UC1701ChineseDispaly         0xade7    0xb4  Code  Gb  uc1701.o [1]
+UC1701Clear                  0xaccd    0x3c  Code  Gb  uc1701.o [1]
+UC1701Init                   0xac21    0xac  Code  Gb  uc1701.o [1]
+UC1701_ASCII_8X16            0xf16c   0x5f0  Data  Lc  uc1701.o [1]
+Unused_Handler               0xfa8f     0xa  Code  Gb  startup_tm4c.o [1]
+UsageFault_Handler           0xfa85     0xa  Code  Gb  startup_tm4c.o [1]
+W1F                            0x80  0x9600  Data  Lc  model_inference.o [1]
+W2F                          0xf75c   0x1c0  Data  Lc  model_inference.o [1]
+_LitobSmallNoMb              0xb4b9    0xce  Code  Lc  xprintfsmall_nomb.o [2]
+_PrintfSmallNoMb             0xb109   0x214  Code  Gb  xprintfsmall_nomb.o [2]
+_PutcharsSmallNoMb           0xb587    0x2e  Code  Lc  xprintfsmall_nomb.o [2]
+_PutfldSmallNoMb             0xb37d   0x13c  Code  Lc  xprintfsmall_nomb.o [2]
+_SProut                      0xa89f     0xa  Code  Gb  xsprout.o [2]
+__NVIC_SystemReset           0xfab1    0x1a  Code  Lc  bsp.o [1]
+__cmain                      0xfd21          Code  Gb  cmain.o [5]
+__exit                       0xb919    0x14  Code  Gb  exit.o [6]
+__iar_Fail_s                 0xb7bd    0x1c  Code  Gb  xfail_s.o [2]
+__iar_Memchr                 0xb74d          Code  Gb  memchr.o [5]
+__iar_Stolx                  0xb011    0x7e  Code  Gb  iar_Stolx.o [2]
+__iar_Stoulx                 0xae9d   0x114  Code  Gb  iar_Stoulx.o [2]
+__iar_Strchr                 0xb7a5          Code  Gb  strchr.o [5]
+__iar_copy_init3             0xfc85    0x2c  Code  Gb  copy_init3.o [5]
+__iar_data_init3             0xfcb1    0x28  Code  Gb  data_init.o [5]
+__iar_exp32                  0xb5d9          Code  Gb  expf.o [4]
+__iar_expf_OutBnd            0xb609          Code  Gb  expf.o [4]
+__iar_expf_cTab              0xfb90          Data  Gb  xexpf.o [4]
+__iar_init_vfp               0xfcd9          Code  Gb  fpinit_M.o [4]
+__iar_log32                  0xb635          Code  Gb  logf.o [4]
+__iar_log_medium32           0xb635          Code  Gb  logf.o [4]
+__iar_log_mediumf            0xb635          Code  Gb  logf.o [4]
+__iar_logf_NoFini            0xb6cd          Code  Gb  logf.o [4]
+__iar_logf_ZerNeg            0xb6e1          Code  Gb  logf.o [4]
+__iar_logf_cTab              0xfb4c          Data  Gb  logf.o [4]
+__iar_program_start          0xfecd          Code  Gb  cstartup_M.o [5]
+__iar_safe_logf              0xb655          Code  Gb  logf.o [4]
+__iar_unaligned_strcmp       0xb095          Code  Gb  strcmp_unaligned.o [5]
+__iar_xexp2f                 0xb841          Code  Gb  xexpf.o [4]
+__iar_xexpf                  0xb835          Code  Gb  xexpf.o [4]
+__iar_xsinhf                 0xb845          Code  Gb  xexpf.o [4]
+__iar_zero_init3             0xa78f    0x3a  Code  Gb  zero_init3.o [5]
+__low_level_init             0xfd3f     0x4  Code  Gb  low_level_init.o [2]
+__vector_table                  0x0    0x80  Data  Gb  startup_tm4c.o [1]
+_call_main                   0xfd2d          Code  Gb  cmain.o [5]
+_exit                        0xfd49          Code  Gb  cexit.o [5]
+_main                        0xfd3b          Code  Gb  cmain.o [5]
+abort                        0xb913     0x6  Code  Gb  abort.o [2]
+assert_failed                0xfacb     0x6  Code  Gb  bsp.o [1]
+buzzer_beep                  0x976f    0x3c  Code  Lc  main.o [1]
+buzzer_init                  0x96b5    0x9a  Code  Lc  main.o [1]
+buzzer_off                   0x975f    0x10  Code  Lc  main.o [1]
+buzzer_on                    0x974f    0x10  Code  Lc  main.o [1]
+classify                     0x9989    0x7c  Code  Lc  main.o [1]
+current_led             0x2000'0030     0x1  Data  Gb  bsp.o [1]
+current_vec             0x2000'2994     0x4  Data  Lc  main.o [1]
+digits                       0xafc0    0x28  Data  Lc  iar_Stoulx.o [2]
+draw_model_page              0x9a05   0x138  Code  Lc  main.o [1]
+draw_name_page               0x9b3d    0x3e  Code  Lc  main.o [1]
+draw_uart_page               0x9b7d    0x90  Code  Lc  main.o [1]
+exit                         0xfd43     0x4  Code  Gb  exit.o [2]
+expf                         0xb5d9          Code  Gb  expf.o [4]
+g_pui32EnRegs                0xa918    0x14  Data  Lc  interrupt.o [3]
+g_pui32GPIOBaseAddrs         0xa388    0x90  Data  Lc  gpio.o [3]
+g_pui32Xtals                 0xa690    0x6c  Data  Lc  sysctl.o [3]
+gpio_diag                    0x989f    0x4c  Code  Lc  main.o [1]
+key_falling_edge             0x98eb    0x3e  Code  Lc  main.o [1]
+key_last                0x2000'0032     0x1  Data  Lc  main.o [1]
+lcd_cd                       0xab8d    0x1a  Code  Lc  uc1701.o [1]
+lcd_cmd                      0xabd9     0xc  Code  Lc  uc1701.o [1]
+lcd_cs                       0xab71    0x1c  Code  Lc  uc1701.o [1]
+lcd_data                     0xabe5     0xc  Code  Lc  uc1701.o [1]
+lcd_delay_ms                 0xab51    0x20  Code  Lc  uc1701.o [1]
+lcd_draw_ascii               0xad09    0x82  Code  Lc  uc1701.o [1]
+lcd_set_addr                 0xabf1    0x30  Code  Lc  uc1701.o [1]
+lcd_write_byte               0xaba7    0x32  Code  Lc  uc1701.o [1]
+leds_off                     0x9681    0x10  Code  Lc  main.o [1]
+logf                         0xb635          Code  Gb  logf.o [4]
+main                         0x9f35   0x132  Code  Gb  main.o [1]
+mcu_activate                 0x9c7d    0x1e  Code  Lc  main.o [1]
+mcu_running             0x2000'0031     0x1  Data  Lc  main.o [1]
+mcu_standby                  0x9c29    0x4e  Code  Lc  main.o [1]
+memchr                       0xb74d          Code  Gb  memchr.o [5]
+mlp_argmax                   0xa96d    0x2c  Code  Gb  model_inference.o [1]
+mlp_energy                   0xaad5    0x68  Code  Gb  model_inference.o [1]
+mlp_forward                  0xa999    0xaa  Code  Gb  model_inference.o [1]
+mlp_softmax                  0xaa45    0x90  Code  Gb  model_inference.o [1]
+ndigs                        0xafe8    0x28  Data  Lc  iar_Stoulx.o [2]
+parse_data_line              0x9cad   0x190  Code  Lc  main.o [1]
+print_key_state              0x9929    0x44  Code  Lc  main.o [1]
+rx_head                 0x2000'299c     0x2  Data  Lc  main.o [1]
+rx_len                  0x2000'29a0     0x2  Data  Lc  main.o [1]
+rx_line                 0x2000'1034  0x1000  Data  Lc  main.o [1]
+rx_overflow             0x2000'29a2     0x1  Data  Lc  main.o [1]
+rx_ring                 0x2000'0034  0x1000  Data  Lc  main.o [1]
+rx_tail                 0x2000'299e     0x2  Data  Lc  main.o [1]
+rx_vec                  0x2000'2034   0x960  Data  Lc  main.o [1]
+sec_hand                0x2000'2998     0x4  Data  Lc  xfail_s.o [2]
+send_error                   0x9c0d    0x1c  Code  Lc  main.o [1]
+set_leds                     0x9691    0x24  Code  Lc  main.o [1]
+sprintf                      0xa92d    0x40  Code  Gb  sprintf.o [2]
+status_text                  0x996d    0x1a  Code  Lc  main.o [1]
+strchr                       0xb7a5          Code  Gb  strchr.o [5]
+strlen                       0xb7fd          Code  Gb  strlen.o [5]
+strncmp                      0xb0d7    0x28  Code  Gb  strncmp.o [2]
+strtol                       0xb08f     0x4  Code  Gb  iar_Stolx.o [2]
+strtoul                      0xafb9     0x2  Code  Gb  iar_Stoulx.o [2]
+uart_init                    0x97ab    0x58  Code  Lc  main.o [1]
+uart_protocol_poll           0x9e41    0xea  Code  Lc  main.o [1]
+uart_puts                    0x9803    0x1a  Code  Lc  main.o [1]
+uart_rx_init                 0x981d    0x28  Code  Lc  main.o [1]
+
+
+[1] = <T>\Debug\Obj
+[2] = dl7M_tln.a
+[3] = driverlib.a
+[4] = m7M_tls.a
+[5] = rt7M_tl.a
+[6] = shb_l.a
+
+   9 220 bytes of readonly  code memory
+  56 236 bytes of readonly  data memory
+  14 754 bytes of readwrite data memory
+
+Errors: none
+Warnings: 1
