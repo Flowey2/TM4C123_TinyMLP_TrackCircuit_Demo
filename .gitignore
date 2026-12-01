@@ -1,6 +1,7 @@
 # 大体积本地运行时：不建议提交到普通 Git 仓库
 # 需要时用 requirements.txt 安装，或作为 Release 附件分发
-03_Python_Runtime/
+# 保留精简版 Python Embedded Runtime，随项目提交
+# VSCodium 便携编辑器不随仓库提交，按需下载
 08_VSCodium/
 
 # Python
