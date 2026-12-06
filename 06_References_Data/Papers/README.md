@@ -11,6 +11,7 @@
   - 数据集：作者发布的 Figshare 记录 **21781463**
     <https://figshare.com/articles/dataset/_csv/21781463>
   - 说明：这是本项目 CSV 的来源论文；可随仓库分发；引用时请保留作者、标题、期刊、DOI 和 CC BY 4.0 说明。
+  - 提供AI翻译供参考**基于UNet-LSTM网络的轨道电路故障诊断方法（中文译文）.html**, **基于UNet-LSTM网络的轨道电路故障诊断方法（中文译文）.pdf**, 由 GLM 5.3 FlashX 生成。
 
 ## 背景综述（未包含，可选）
 
