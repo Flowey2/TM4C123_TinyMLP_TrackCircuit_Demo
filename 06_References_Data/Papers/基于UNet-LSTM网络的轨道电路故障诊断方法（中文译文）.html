@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>基于UNet-LSTM网络（ULN）的轨道电路故障诊断方法</title>
+<style>
+  body { font-family: "SimSun", "Songti SC", serif; font-size: 12.5pt; line-height: 1.8; color: #111; margin: 2.2cm 2.4cm; }
+  h1 { font-family: "SimHei", "Microsoft YaHei", sans-serif; font-size: 20pt; text-align: center; margin: 0.2em 0 0.6em; }
+  h2 { font-family: "SimHei", "Microsoft YaHei", sans-serif; font-size: 15pt; margin: 1.5em 0 0.6em; border-bottom: 1.5px solid #333; padding-bottom: 4px; }
+  h3 { font-family: "SimHei", "Microsoft YaHei", sans-serif; font-size: 13pt; margin: 1.2em 0 0.4em; }
+  .meta { text-align: center; color: #333; font-size: 11pt; margin: 0.4em 0; }
+  .abstract { background: #f7f7f7; border: 1px solid #ddd; border-left: 4px solid #555; padding: 12px 18px; font-size: 11.5pt; margin: 1em 0 1.4em; }
+  .abstract b { font-family: "SimHei", sans-serif; }
+  .fig { text-align: center; margin: 18px auto; page-break-inside: avoid; }
+  .fig img { max-width: 100%; height: auto; }
+  .fig.portrait img { max-width: 58%; }
+  .fig .cap { font-family: "SimHei", "Microsoft YaHei", sans-serif; font-size: 10.5pt; color: #222; margin-top: 6px; }
+  .tcap { font-family: "SimHei", "Microsoft YaHei", sans-serif; font-size: 10.5pt; color: #222; text-align: center; margin: 16px 0 6px; page-break-after: avoid; }
+  table { border-collapse: collapse; width: 100%; font-size: 10.5pt; margin: 0 0 16px; page-break-inside: auto; }
+  th, td { border: 1px solid #555; padding: 4px 8px; text-align: center; vertical-align: middle; }
+  th { background: #eef1f5; font-family: "SimHei", sans-serif; font-weight: normal; border-top: 2px solid #333; border-bottom: 2px solid #333; }
+  tr { page-break-inside: avoid; }
+  .formula { text-align: center; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 13pt; margin: 14px 0; line-height: 1.9; }
+  .formula .no { float: right; }
+  ol.refs { font-size: 10.5pt; line-height: 1.65; padding-left: 1.6em; }
+  ol.refs li { margin-bottom: 4px; }
+  .note { margin-top: 36px; padding: 12px 14px; border: 1.5px dashed #888; text-align: center; font-family: "SimHei", sans-serif; font-size: 11pt; color: #444; background: #fafafa; page-break-inside: avoid; }
+  p { text-align: justify; margin: 0.55em 0; text-indent: 2em; }
+  .noindent { text-indent: 0; }
+  @page { size: A4; margin: 0; }
+</style>
+</head>
+<body>
+
+<h1>基于 UNet-LSTM 网络（ULN）的轨道电路故障诊断方法</h1>
+<p class="meta noindent">研究论文（Research Article）</p>
+<p class="meta noindent">Weijie Tao<sup>1</sup>、Xiaowei Li<sup>1</sup>、Zheng Li<sup>2</sup></p>
+<p class="meta noindent"><sup>1</sup> 山东交通学院轨道交通学院，长清大学科技园海棠路5001号，济南 250357，中国<br>
+<sup>2</sup> 山东交通学院 交通信息工程与控制，长清大学科技园海棠路5001号，山东 250357，中国</p>
+<p class="meta noindent">通信作者：Zheng Li；邮箱：waiwaivictory@163.com</p>
+<p class="meta noindent">2023年5月19日收稿；2023年8月3日修回；2024年1月25日录用；2024年2月3日发表</p>
+<p class="meta noindent">学术编辑：Sheila Mahapatra</p>
+<p class="meta noindent">版权所有 © 2024 Weijie Tao 等。本文为开放获取文章，依据知识共享署名许可协议发布，允许在任何媒介中不受限制地使用、分发和复制，但须正确引用原著。</p>
+
+<div class="abstract">
+<p class="noindent"><b>摘要</b>&nbsp;&nbsp;铁路运输作为人们日常生活中常用的交通方式，其正常运行至关重要。轨道电路作为铁路运输系统的关键组成部分，容易因环境因素而发生故障。然而，目前轨道电路故障的检查方法仍然依赖现场人员的经验。为了提高故障诊断的效率和准确性，我们提出建立一个智能故障诊断系统。考虑到故障数据是一维时间序列，本文提出一种基于 UNet-LSTM 网络（ULN）的故障诊断方法。该方法在故障数据的基础上建立 LSTM 网络，并用于 ZPW-2000A 轨道电路故障诊断。然而，使用单一 LSTM 网络在轨道电路常见故障诊断中错误率较高。因此，本文提出一种基于 UNet 网络的特征提取方法。该方法用于提取原始数据的特征，然后将其输入 LSTM 网络进行故障诊断。通过现场故障数据的实验验证，该方法能够准确分类七种常见的轨道电路故障。最后，通过与其他常用故障分类方法的比较，验证了该方法的优越性。</p>
+</div>
+
+<h2>1. 引言</h2>
+<p>近年来，中国铁路持续发展。随着技术的进步和人们生活的需要，列车在车站的运行频率不断增加。因此，对铁路信号系统安全性和可靠性的要求日益严格。轨道电路是铁路信号系统的关键部分，直接影响整个交通系统的运行效率。当轨道区段被列车占用时，轨道电路主轨和小轨接收到的电压低于正常运行所需的电压。这会导致红色灯光指示点亮，禁止后续列车进入该区段。当轨道区段未被占用但轨道电路设备发生故障时，铁路信号系统同样会点亮红色灯光指示，禁止后续车辆进入该区段以确保安全。此时，工作人员需要迅速确定故障位置并进行维修，以及时恢复列车运行。为了快速诊断故障位置，需要实时监测轨道电路中的电压数据，并且工作人员需要熟练识别不同设备故障引起的电压变化。</p>
+<p>然而，由于轨道电路中的大量设备置于室外，它们容易受到环境影响而发生各种类型的故障。目前，实际工作中轨道电路故障的诊断主要依赖人员经验。但人无法像机器那样始终保持最佳工作状态，人工故障诊断容易受到干扰，限制了效率和准确性。因此，有必要采用能够提高故障诊断效率的智能故障诊断方法。传统的故障诊断使用支持向量机（SVM）、模糊聚类等方法。然而，这些方法具有无法处理大规模数据以及难以分类新问题的缺点。模糊聚类的计算复杂度较高，涉及模糊集计算和迭代优化过程，在处理大型数据集时需要更多的时间和计算资源。类似地，支持向量机（SVM）的计算复杂度随训练样本数量的增加而增加。在处理非常大的数据集时，训练时间和存储需求都会显著增加。原始的 SVM 算法是为二分类问题设计的，要将 SVM 应用于多分类问题，需要使用扩展技术，这会导致计算开销增加，尤其是在类别数很多的情况下。</p>
+<p>在传统故障诊断中，人们通常依靠专家知识和规则来判断和定位问题。而智能故障诊断则利用神经网络的学习能力和模式识别能力，通过分析和处理系统或设备的输入输出数据，自动判断和诊断故障。</p>
+<p>目前，基于深度学习的方法已广泛应用于故障诊断领域。Jiao 等人提出了一种通过在卷积层和池化层中加入批归一化层和丢弃层来提升模型性能的方法[1]。Lu 等人提出了一种将新故障存入数据库以供分析的方法[2]。Zhang 等人提出了一种将一维数据转换为二维图形后再进行故障诊断的方法[3]。Huang 等人提出了 CNN+LSTM 模型[4–6]，其中 CNN 用于提取特征，LSTM 用于故障分类。Huang 等人提出了一种先通过建立仿真模型获取数据样本、再使用 CNN 进行分类的方法[7]。</p>
+<p>在轨道电路故障诊断领域，Zhao 等人根据轨道电路调谐区的工作原理建立了调谐区仿真模型[8]，并构建了用于调谐单元故障诊断的反向传播（BP）神经网络。Chen 等人使用了神经模糊系统[9]，它结合了模糊逻辑和神经网络的优点，并可通过神经网络训练过程进行学习。Bruin 等人提出利用短时记忆网络处理数据[10]，并考虑了数据的时间与空间相关性。通过将故障诊断结果与卷积网络进行比较，得出 LSTM 优于 CNN 的结论。Chen 等人基于 ZPW-2000A 轨道电路实验数据建立了故障诊断模型，并结合核主元分析与堆叠自编码器网络（KPCA-SAD）[11]，实现了轨道电路的故障定位。Hu 等人提出了一种将灰色理论与专家系统相结合的故障诊断方法[12]。Sun 和 Zhao 提出了一种基于 SVM 的轨道电路故障诊断方法[13]，通过建立仿真模型获得短路电流信号，再用 SVM 进行分类，SVM 分类准确率为 96%，相对较低。Zheng 等人提出使用优化的粒子群算法优化深度信念网络[14]，提高了网络的鲁棒性和准确性。Lin 等人提出了一种基于粗糙集和图论的 ZPW-2000A 无绝缘轨道电路故障诊断方法[15]，并提出了用于故障诊断的故障决策图这一新概念。上述内容所用参考文献的详细信息见表 1。</p>
+<p>本文提出一种基于 UNet-LSTM 网络（ULN）的轨道电路故障诊断方法。该网络由特征提取模块和故障分类模块组成。特征提取模块由 UNet 网络构成。UNet 网络用于从原始数据中提取特征，将原始数据的样本特征尺寸从 600 降至 38。这种做法不仅缓解了维数灾难、提高了训练效率，还使模型能够更好地从数据中学习关键特征，从而增强泛化性能。轨道电路故障数据是一维时间序列。由于 LSTM 网络在处理时序问题方面具有优势，因此在故障分类模块中采用 LSTM 网络作为分类器。故障分类模块将特征提取后的数据输入 LSTM 网络进行分类。本文使用的数据集是三个相邻轨道区段的主轨和小轨电压，它结合了时间和空间的信息特征，以提高模型的分类效果。</p>
+
+<h2>2. 相关工作</h2>
+<h3>2.1. ZPW-2000A 轨道电路的基本原理</h3>
+<p>在铁路运输系统中，ZPW-2000A 轨道电路通常用于保障列车运输的安全与效率。它检测是否有列车占用某轨道区段，并传递相关信息[16]。ZPW-2000A 轨道电路由两根钢轨和若干设备组成，如图 1 所示。当设备正常运行时，发送器提供电源，电能经 SPT 电缆和匹配变压器传输到钢轨表面。此时，信号同时传送到主轨和小轨（小轨连接到相邻轨道），最终到达接收器。当接收到的主轨和小轨电压不满足设备运行所需电压时，轨道将产生红光带并发出报警。</p>
+<div class="fig">
+  <img src="figs/fig1.png" alt="图1">
+  <div class="cap">图 1：ZPW-2000A 轨道电路结构图</div>
+</div>
+<p>本文主要关注 ZPW-2000A 轨道电路的重要组成部分，包括匹配变压器、调谐单元、钢轨、补偿电容和衰减器。当 ZPW-2000A 轨道电路正常工作时，主轨和小轨接收到的电压波形连续而稳定。然而，如果任何设备发生故障，主轨和小轨上接收到的电压都会发生变化。不同的设备故障会在主轨和小轨上产生不同的电压波形。因此，ZPW-2000A 轨道电路中主轨和小轨上的电压变化可以作为故障诊断的依据。</p>
+<p>在实际工作中，当轨道电路中的设备发生故障时，会向工作人员发出报警。工作人员通过检查实时监测的轨道电压数据来确定故障类型。然而，人工故障诊断存在一定的局限性。这种方法过分依赖工作人员的经验。当工作人员疲劳或注意力不集中时，故障诊断的效率和准确性都会受到影响。建立智能故障诊断模型可以减少人员的工作量，提高故障诊断的效率和准确性。</p>
+<p>在实际铁路系统中，列车运行的进路由一系列相互连接的轨道电路组成。当某一个轨道电路发生故障时，其相邻的轨道电路也会受到不同程度的影响。因此，我们选取故障轨道电路及其两个相邻轨道电路的主轨和小轨电压数据作为实验数据。</p>
+
+<p class="tcap">表 1：现有技术综述</p>
+<table>
+<tr><th>参考文献</th><th>技术</th><th>局限性</th><th>优势</th></tr>
+<tr><td colspan="4"><b>故障排除领域</b></td></tr>
+<tr><td>[1]</td><td>CNN</td><td>所使用的数据与真实场景不同，容易导致检测出许多错误故障</td><td>应用了 ResNet 和 GAN 等改进模型来提升模型性能</td></tr>
+<tr><td>[2]</td><td>EKNN</td><td>仅适用于小型数据集</td><td>解决了 KNN 效率低下的问题</td></tr>
+<tr><td>[3]</td><td>GRU</td><td>计算成本较高</td><td>将一维数据转换为二维图像，以充分利用数据中的时序信息</td></tr>
+<tr><td>[4–6]</td><td>CNN-LSTM</td><td>模型结构更复杂、训练时间更长</td><td>CNN 具有去噪特性，可降低学习过程中噪声的影响；LSTM 能学习时间序列的长期依赖关系</td></tr>
+<tr><td>[7]</td><td>CNN</td><td>实验数据量大且不易获取</td><td>更好地设计了模型性能</td></tr>
+<tr><td colspan="4"><b>轨道电路领域</b></td></tr>
+<tr><td>[8]</td><td>BPNN</td><td>仅研究了轨道电路中的一个设备，而非完整的轨道电路系统</td><td>设计了仿真模型，便于获取实验数据</td></tr>
+<tr><td>[9]</td><td>神经模糊</td><td>模型性能有待进一步提升</td><td>结合了模糊逻辑和神经网络的优点，并可通过神经网络训练过程进行学习</td></tr>
+<tr><td>[10]</td><td>LSTM</td><td>所需实验数据量大、计算成本较高</td><td>结合时间特征与空间特征的实验数据</td></tr>
+<tr><td>[11]</td><td>KPCA-SAE</td><td>准确率为 93.04%，模型性能有待进一步提高</td><td>能够实现故障定位</td></tr>
+<tr><td>[12]</td><td>灰色理论与专家系统</td><td>需要收集更多信息，且数据量更大</td><td>使用专家系统对灰色理论预测的数据进行诊断</td></tr>
+<tr><td>[13]</td><td>SVM</td><td>准确率为 96%，模型性能需进一步提高</td><td>建立仿真模型以获得实验所需数据</td></tr>
+<tr><td>[14]</td><td>DBN</td><td>方法计算成本较高</td><td>结合粒子群算法优化网络模型，提高网络的鲁棒性和准确性</td></tr>
+<tr><td>[15]</td><td>粗糙集与图论</td><td>方法计算成本较高</td><td>该方法能有效降低时间和空间复杂度</td></tr>
+</table>
+
+<h2>3. 方法</h2>
+<h3>3.1. 长短期记忆网络（LSTM）</h3>
+<p>长短期记忆网络（LSTM）[17]是一种时间循环神经网络，专门用于解决一般循环神经网络（RNN）的长期依赖问题。一个 LSTM 单元由记忆细胞 C<sub>t</sub> 和三个门结构（输入门 i<sub>t</sub>、遗忘门 f<sub>t</sub>、输出门 o<sub>t</sub>）组成，如图 2 所示。在时刻 t，X<sub>t</sub> 表示输入数据，H<sub>t</sub> 表示隐藏层，“×”表示向量外积，“+”表示叠加运算。运算公式如下，利用该公式可以进行 LSTM 的前向传播计算。每个门结构均采用 sigmoid 函数作为激活函数，借助它可以对输入数据进行筛选，保留有用信息并删除无用信息。记忆细胞 C<sub>t</sub> 具有记忆功能，筛选后的数据可由记忆细胞保存并向后传递。因此，LSTM 网络能够解决长期依赖问题。</p>
+<div class="fig">
+  <img src="figs/fig2.png" alt="图2">
+  <div class="cap">图 2：LSTM 网络结构</div>
+</div>
+<div class="formula">
+  f<sub>t</sub> = σ(U<sub>f</sub> · X<sub>t</sub> + W<sub>f</sub> · H<sub>t−1</sub> + b<sub>f</sub>)，<br>
+  i<sub>t</sub> = σ(U<sub>i</sub> · X<sub>t</sub> + W<sub>i</sub> · H<sub>t−1</sub> + b<sub>i</sub>)，<br>
+  u<sub>t</sub> = tanh(U<sub>u</sub> · X<sub>t</sub> + W<sub>u</sub> · H<sub>t−1</sub> + b<sub>u</sub>)，<br>
+  C<sub>t</sub> = f<sub>t</sub> · C<sub>t−1</sub> + i<sub>t</sub> · u<sub>t</sub>，<br>
+  o<sub>t</sub> = σ(U<sub>o</sub> · X<sub>t</sub> + W<sub>o</sub> · H<sub>t−1</sub> + b<sub>o</sub>)，<br>
+  H<sub>t</sub> = o<sub>t</sub> · tanh(C<sub>t</sub>)．<span class="no">(1)</span>
+</div>
+
+<h3>3.2. 框架</h3>
+<p>本文提出的数据驱动[18] UNet-LSTM 网络框架如图 3 所示。首先，将采集到的数据集输入特征提取模块，通过 UNet 网络[19]进行特征提取。然后，将提取到的特征输入故障分类模块，使用 LSTM 网络进行分类。</p>
+<div class="fig">
+  <img src="figs/fig3.png" alt="图3">
+  <div class="cap">图 3：UNet-LSTM 网络框架</div>
+</div>
+
+<h3>3.3. 特征提取模块</h3>
+<p>本文使用的数据是一维时间序列。时间序列具有局部特性和全局特性。为了使模型在处理时间序列时具有很高的准确性，必须同时考虑这两种特性。利用时间序列相邻变量之间的高相关性，并借助 LSTM 网络在处理长期依赖数据方面的优势来提取全局特征。对于局部时间序列特征，本文采用基于 UNet 网络的卷积神经网络模型来提取局部特征。特征提取模型如图 4 所示。</p>
+<p>特征提取方法的结构分为左右两部分。左半部分为卷积下采样，原始数据序列特征尺寸从 600 减小到 75。右半部分为数据上采样。首先，对最后一次下采样之后的特征进行反卷积；然后，将其与第二次下采样提取的特征拼接；接着，将拼接后的数据再上采样一次，并与第一次下采样的数据拼接；最后，经过步长为 8 的 1×3 卷积，特征通道数降为 1，序列特征尺寸降为 38，随后输入 LSTM 网络。根据经验，在上采样和下采样的卷积操作中将卷积核大小设为 3 通常能获得更好的性能。重要的是，要在第二次下采样中加入一个特征提取块，以进行一次深度特征提取。其结构如图 5 所示。</p>
+<div class="fig">
+  <img src="figs/fig4.png" alt="图4">
+  <div class="cap">图 4：UNet 特征提取网络图</div>
+</div>
+<p>特征提取块的原理如下：首先，将第二次下采样之后的特征作为输入，通过三个卷积层提取深度特征。为了提取不同尺度的特征，我们将卷积核的大小设置为 3、5 和 7；然后，将三个卷积得到的特征拼接在一起；最后，通过一个卷积使通道数满足右侧拼接的要求。</p>
+<div class="fig">
+  <img src="figs/fig5.png" alt="图5">
+  <div class="cap">图 5：特征提取块的结构</div>
+</div>
+
+<h3>3.4. 故障分类模块</h3>
+<p>故障分类模块包括一个 LSTM 层和一个全连接层（FC），并在输入与输出之间构建复杂的非线性模型。如图 6 所示，在本文提出的模型中，原始时间序列先用于特征提取，然后作为 LSTM 网络的输入。LSTM 层对输入数据进行训练。全连接层中使用 softmax 函数，将 LSTM_1 最后一个神经元的输出转换为七种故障类型的概率分布。轨道电路故障共有七种类型，因此全连接层的神经元数量为 7。</p>
+<div class="fig portrait">
+  <img src="figs/fig6.png" alt="图6">
+  <div class="cap">图 6：故障分类模块</div>
+</div>
+
+<h2>4. 实验</h2>
+<p>本节通过在真实的 ZPW-2000A 轨道电路故障数据集上进行测试，并用包含六种不同故障和 1 种健康状态的数据集训练网络，来评估本文提出的方法。</p>
+
+<h3>4.1. 数据集</h3>
+<p>本文使用的数据集采集自 ZPW-2000A 轨道电路现场的实测数据。数据集包括三个相邻轨道电路的主轨和小轨电压。后方轨道电路的小轨电压几乎不受影响，因此未采集其电压数据。采集的数据包括：故障轨道电路的主轨和小轨电压、故障轨道电路前方轨道电路的主轨和小轨电压，以及故障轨道电路后方轨道电路的主轨电压。故障发生时，各轨道电路的电压变化通常在两分钟内趋于稳定。因此，在两分钟的时间段内每秒采集一次电压数据作为实验数据。该数据集由 17,500 个训练样本和 10,500 个测试样本组成。本文研究七种类型的轨道电路故障，且每种故障类型的数据量相同。具体信息见表 2。</p>
+
+<p class="tcap">表 2：实验数据明细</p>
+<table>
+<tr><th>轨道电路故障类型</th><th>标签</th><th>训练数据量</th><th>测试数据量</th><th>样本特征尺寸</th></tr>
+<tr><td>健康状态</td><td>0</td><td>2500</td><td>1500</td><td>600</td></tr>
+<tr><td>调谐单元故障</td><td>1</td><td>2500</td><td>1500</td><td>600</td></tr>
+<tr><td>断轨</td><td>2</td><td>2500</td><td>1500</td><td>600</td></tr>
+<tr><td>机械绝缘节故障</td><td>3</td><td>2500</td><td>1500</td><td>600</td></tr>
+<tr><td>衰减器故障</td><td>4</td><td>2500</td><td>1500</td><td>600</td></tr>
+<tr><td>发送端第一个电容故障</td><td>5</td><td>2500</td><td>1500</td><td>600</td></tr>
+<tr><td>接收端第三个电容故障</td><td>6</td><td>2500</td><td>1500</td><td>600</td></tr>
+</table>
+
+<h3>4.2. 模型设置</h3>
+<p>模型中使用的参数根据本文提出的特征提取方法和故障识别网络进行设置。具体参数信息见表 3。</p>
+
+<h3>4.3. 模型训练</h3>
+<p>在 LSTM 网络中使用交叉熵函数作为损失函数来评估网络性能：模型训练后得到输出，再计算输出值与样本标签之间的交叉熵。它在判断实际输出与期望输出之间的相似性方面效果良好。函数公式如下：</p>
+<div class="formula">
+  L = −[y·log&hairsp;ŷ + (1 − y)·log(1 − ŷ)]．<span class="no">(2)</span>
+</div>
+<p>其中，y 为真实标签值（正类值为 1，负类值为 0），ŷ 为预测概率值（ŷ ∈ (0, 1)）。它表示真实样本标签与预测概率之间的差异。本文的优化器采用随机梯度下降（SGD），初始学习率设为 0.1，并随迭代逐渐减小学习率。交叉熵函数作为 LSTM 网络中的损失函数，用于评估网络性能，并通过反向传播更新参数。该工作使用 Python 语言结合 PyTorch 库实现，在基于 GeForce RTX 2080 Ti GPU、运行 Windows 10 环境的系统上执行。</p>
+
+<h3>4.4. 实验结果</h3>
+<p>本文将数据集用于六种故障状态和正常状态，每种状态各 4000 个样本，共计 28,000 个样本。本文按照所提出的方法对特征提取后的数据进行分类识别。在 LSTM 网络参数中，LSTM 的层数和神经元数量对实验结果有显著影响。因此，本文对这两个参数进行了研究并选取了最优组合。本文研究了 LSTM 神经元数量为 4、8、16、32 且 LSTM 层数为 1–3 时 UNet-LSTM 的分类能力。图 7 展示了不同参数下 UNet-LSTM 的准确率。从图中数据可以看出，当 LSTM 层数为 1、LSTM 神经元数量为 16 时，准确率达到最高，为 99.85%。随着网络层数的增加，模型出现过拟合现象，准确率下降。</p>
+<div class="fig">
+  <img src="figs/fig7.png" alt="图7">
+  <div class="cap">图 7：不同参数下 UNet-LSTM 的分类能力</div>
+</div>
+<p>图 8 展示了最优参数组合下 UNet-LSTM 的准确率和损失。我们每 400 次迭代记录一次结果。模型从第 40 个 epoch 开始收敛，并保持 95% 以上的准确率。所研究的模型表现出良好的收敛速度和稳定性。其精确率（precision）、召回率（recall）和 F1 值见表 4：</p>
+<div class="fig">
+  <img src="figs/fig8.png" alt="图8">
+  <div class="cap">图 8：本文故障诊断方法的准确率与损失</div>
+</div>
+<p>使用未采用本文所提特征提取方法的 LSTM 网络，在相同数据集上进行测试。为消除实验的随机性，每组实验重复十次。表 5 列出了两种方法在十次实验中的最高、最低和平均准确率。根据表中数据，使用 LSTM 网络诊断轨道电路故障的最高准确率为 85.71%，平均准确率为 84.28%。而使用本文提出的 ULN 方法诊断轨道电路故障的最高准确率为 99.85%，平均准确率为 99.75%。因此，UNet-LSTM 网络大大提高了轨道电路故障诊断的准确率。</p>
+<p>图 9 展示了使用两种方法进行轨道电路故障诊断的最高准确率。由图中数据可见，LSTM 网络无法很好地识别故障 5 和故障 6，准确率仅为 50%。其原因在于这两种故障的电压变化波形相似。而使用本文提出的 UNet-LSTM 网络，故障识别准确率超过 99%，能够很好地识别轨道电路中的故障类型。</p>
+<div class="fig">
+  <img src="figs/fig9.png" alt="图9">
+  <div class="cap">图 9：LSTM 网络与 UNet-LSTM 网络的故障诊断准确率</div>
+</div>
+<p>图 10 中，(a) 为 UNet-LSTM 网络分类的混淆矩阵，(b) 为 LSTM 网络分类的混淆矩阵。在测试中，共对 10,500 个故障进行了分类，LSTM 网络错误识别了 1,500 个故障，其中故障 5 和故障 6 因两类故障数据相似而被错误识别。使用 UNet-LSTM 网络时，由于故障 1、故障 5 和故障 6 的原始数据之间存在相似性，有 15 个故障被误诊。但总体故障诊断结果表明，所提出的 UNet-LSTM 框架能够有效检测各种轨道电路故障。</p>
+<div class="fig">
+  <img src="figs/fig10.png" alt="图10">
+  <div class="cap">图 10：UNet-LSTM 与 LSTM 分类的混淆矩阵</div>
+</div>
+
+<h3>4.5. 实验对比</h3>
+<p>使用相同的数据集对常用的故障分类方法进行实验，并将实验结果与本文所采用的方法进行比较。对比结果见表 6。本文方法的准确率为 99.85%，高于其他三种故障诊断方法（最高准确率为 86.23%）。</p>
+
+<p class="tcap">表 3：所采用方法的 LSTM 模型参数</p>
+<table>
+<tr><th>名称</th><th>滤波器</th><th>核尺寸/步长/填充</th><th>单元数</th><th>输入尺寸</th><th>输出尺寸</th></tr>
+<tr><td colspan="6"><b>下采样（Downsample）</b></td></tr>
+<tr><td>Conv-1</td><td>4</td><td>3/2/1</td><td>—</td><td>1×600</td><td>4×300</td></tr>
+<tr><td>Conv-2</td><td>8</td><td>3/2/1</td><td>—</td><td>4×300</td><td>8×150</td></tr>
+<tr><td>Conv-3</td><td>16</td><td>3/2/1</td><td>—</td><td>8×150</td><td>16×75</td></tr>
+<tr><td colspan="6"><b>特征提取块（Feature extraction block）</b></td></tr>
+<tr><td>Conv-4</td><td>16</td><td>3/1/1</td><td>—</td><td>8×150</td><td>16×150</td></tr>
+<tr><td>Conv-5</td><td>32</td><td>5/1/2</td><td>—</td><td>16×150</td><td>32×150</td></tr>
+<tr><td>Conv-6</td><td>64</td><td>7/1/3</td><td>—</td><td>32×150</td><td>64×150</td></tr>
+<tr><td>Cat（拼接）</td><td>—</td><td>—</td><td>—</td><td>112×150</td><td>8×150</td></tr>
+<tr><td colspan="6"><b>上采样（Upsample）</b></td></tr>
+<tr><td>ConvTranspose1d-1</td><td>8</td><td>1/1/0</td><td>—</td><td>16×75</td><td>8×150</td></tr>
+<tr><td>ConvTranspose1d-2</td><td>4</td><td>1/1/0</td><td>—</td><td>16×150</td><td>4×300</td></tr>
+<tr><td>Conv-7</td><td>1</td><td>3/8/0</td><td>—</td><td>8×300</td><td>1×38</td></tr>
+<tr><td colspan="6"><b>LSTM</b></td></tr>
+<tr><td>LSTM_1</td><td>—</td><td>—</td><td>16</td><td>1×38</td><td>16×38</td></tr>
+<tr><td>FC</td><td>—</td><td>—</td><td>7</td><td>1×38</td><td>1×7</td></tr>
+</table>
+
+<p class="tcap">表 4：ULN 的性能评估</p>
+<table>
+<tr><th>方法</th><th>ULN（%）</th></tr>
+<tr><td>精确率（Precision）</td><td>99.86</td></tr>
+<tr><td>召回率（Recall）</td><td>99.85</td></tr>
+<tr><td>F1 值</td><td>99.85</td></tr>
+</table>
+
+<p class="tcap">表 5：模型结果对比</p>
+<table>
+<tr><th>方法</th><th>最高准确率（%）</th><th>最低准确率（%）</th><th>平均准确率（%）</th></tr>
+<tr><td>LSTM</td><td>85.71</td><td>71.42</td><td>84.28</td></tr>
+<tr><td>UNet-LSTM</td><td>99.85</td><td>98.95</td><td>99.75</td></tr>
+</table>
+
+<p class="tcap">表 6：不同方法诊断准确率对比</p>
+<table>
+<tr><th>方法</th><th>准确率（%）</th></tr>
+<tr><td>CNN [1]</td><td>71.42</td></tr>
+<tr><td>LSTM [10]</td><td>85.71</td></tr>
+<tr><td>CNN-LSTM [5]</td><td>86.23</td></tr>
+<tr><td>UNet-LSTM（本文方法）</td><td>99.85</td></tr>
+</table>
+
+<h2>5. 结论</h2>
+<p>我们提出了一种有效的轨道电路故障诊断方法（UNet-LSTM），它采集三个轨道电路的信息作为实验数据，兼具时间特征和空间特征，有利于提高故障诊断的准确性。我们引入 UNet 特征提取模块来提取不同尺度的特征。在 UNet 模块中，我们添加了一个深度特征提取块，以提取更深尺度的特征。最后，我们构建了用于故障诊断的 LSTM 网络。实验结果表明，该方法对轨道电路故障诊断的准确率为 99.75%，并且通过与其他方法的实验对比验证了该方法的优越性。</p>
+
+<h2>数据可用性</h2>
+<p>支持本研究结论的部分或全部数据、模型或代码，可在合理请求下向通信作者获取。数据包括轨道电路故障数据集，代码包括一些用 Python 编写的 .py 文件。</p>
+
+<h2>利益冲突</h2>
+<p>作者声明，就本研究、署名和/或文章的发表而言，不存在利益冲突。</p>
+
+<h2>参考文献</h2>
+<ol class="refs">
+<li>J. Jiao, M. Zhao, J. Lin, and K. Liang, “A comprehensive review on convolutional neural network in machine fault diagnosis,” <i>Neurocomputing</i>, vol. 417, pp. 36–63, 2020.</li>
+<li>J. Lu, W. Qian, S. Li, and R. Cui, “Enhanced K-nearest neighbor for intelligent fault diagnosis of rotating machinery,” <i>Applied Sciences</i>, vol. 11, no. 3, p. 919, 2021.</li>
+<li>Y. Zhang, T. Zhou, X. Huang, L. Cao, and Q. Zhou, “Fault diagnosis of rotating machinery based on recurrent neural networks,” <i>Measurement</i>, vol. 171, Article ID 108774, 2021.</li>
+<li>T. Huang, Q. Zhang, X. A. Tang, S. Y. Zhao, and X. N. Lu, “A novel fault diagnosis method based on CNN and LSTM and its application in fault diagnosis for complex systems,” <i>Artificial Intelligence Review</i>, vol. 55, no. 2, pp. 1289–1315, 2022.</li>
+<li>A. Khorram, M. Khalooei, and M. Rezghi, “End-to-end CNN+LSTM deep learning approach for bearing fault diagnosis,” <i>Applied Intelligence</i>, vol. 51, no. 2, pp. 736–751, 2021.</li>
+<li>X. Chen, B. Zhang, and D. Gao, “Bearing fault diagnosis base on multi-scale CNN and LSTM model,” <i>Journal of Intelligent Manufacturing</i>, vol. 32, no. 4, pp. 971–987, 2021.</li>
+<li>S. Huang, L. Yang, F. Zhang, W. Chen, and Z. Wu, “Turnout fault diagnosis based on CNNs with self-generated samples,” <i>Journal of Transportation Engineering Part A Systems</i>, vol. 146, no. 9, Article ID 04020105, 2020.</li>
+<li>L. H. Zhao, C. L. Zhang, K. M. Qiu, and Q. Li, “A fault diagnosis method for the tuning area of jointless track circuits based on a neural network,” <i>Proceedings of the Institution of Mechanical Engineers Part F: Journal of Rail and Rapid Transit</i>, vol. 227, no. 4, pp. 333–343, 2013.</li>
+<li>J. Chen, C. Roberts, and P. Weston, “Fault detection and diagnosis for railway track circuits using neuro-fuzzy systems,” <i>Control Engineering Practice</i>, vol. 16, no. 5, pp. 585–596, 2008.</li>
+<li>T. de Bruin, K. Verbert, and R. Babuska, “Railway track circuit fault diagnosis using recurrent neural networks,” <i>IEEE Transactions on Neural Networks and Learning Systems</i>, vol. 28, no. 3, pp. 523–533, 2017.</li>
+<li>Z. Jin and Y. Dong, “Fault diagnosis method of track circuit based on KPCA-SAE,” <i>Journal of Measurement Science and Instrumentation</i>, vol. 13, no. 01, pp. 89–95, 2022.</li>
+<li>L. Q. Hu, C. F. He, Z. Q. Cai, L. Wen, and T. Ren, “Track circuit fault prediction method based on grey theory and expert system,” <i>Journal of Visual Communication and Image Representation</i>, vol. 58, pp. 37–45, 2019.</li>
+<li>S. Sun and H. Zhao, “Fault diagnosis in railway track circuits using support vector machines,” in <i>Proceedings of the International Conference on Machine Learning and Applications</i>, IEEE, Miami, FL, USA, December 2014.</li>
+<li>Z. Zheng, S. Dai, and X. Xie, “Research on fault detection for ZPW-2000a jointless track circuit based on deep belief network optimized by improved particle swarm optimization algorithm,” <i>IEEE Access</i>, vol. 8, pp. 175981–175997, 2020.</li>
+<li>M. M. Lin, Z. H. Zhang, and X. B. Shen, “Fault diagnosis method of ZPW-2000a non-insulated track circuit based on rough set and graph theory,” in <i>Proceedings of the 2018 Chinese Automation Congress (CAC)</i>, Miami, FL, USA, August 2018.</li>
+<li>X. K. Fei, <i>Principle and Analysis of Jointless Track Circuit</i>, China Railway Publishing House, Beijing, China, 1993.</li>
+<li>H. Dong, F. Chen, Z. Wang, L. Jia, and J. Man, “Solid pavestones are needed to pave a solid way to success,” <i>Cancer Immunology Immunotherapy: CII</i>, vol. 69, no. 1, p. 1, 2020.</li>
+<li>R. Surendran, O. I. Khalaf, and C. Romero, “Deep learning based intelligent industrial fault diagnosis model,” <i>Computers, Materials and Continua</i>, vol. 16, no. 3, 2022.</li>
+<li>D. Han, Y. Xiao, P. Zhan, T. Li, and M. Fan, “A semi-supervised video object segmentation method based on ConvNext and unet,” Technical committee on control theory, Chinese association of automation, Chinese association of automation, Systems Engineering Society of China, vol. 7, 2022.</li>
+</ol>
+
+<div class="note">本文档中文翻译由 GLM 5.3 FlashX 生成</div>
+
+</body>
+</html>
