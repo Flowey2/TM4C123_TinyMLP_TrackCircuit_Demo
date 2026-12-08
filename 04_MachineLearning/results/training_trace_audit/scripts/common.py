@@ -24,12 +24,13 @@ WORKSPACE = AUDIT_ROOT.parent
 
 
 def _find_original_ml_dir() -> Path:
-    """兼容两种仓库布局，避免写死本机路径。
+    """自动查找原始机器学习项目目录，避免写死本机路径。
 
-    1) 审计目录在项目根目录下：<repo>/training_trace_audit + <repo>/04_MachineLearning
-    2) 审计目录与项目目录平级：<workspace>/training_trace_audit +
+    1) 当前布局：<repo>/04_MachineLearning/results/training_trace_audit
+    2) 兼容布局：<repo>/training_trace_audit + <repo>/04_MachineLearning
+    3) 兼容布局：<workspace>/training_trace_audit +
        <workspace>/TM4C123_TinyMLP_TrackCircuit_Demo/04_MachineLearning
-    3) 也可用环境变量 AUDIT_ML_DIR 显式指定 04_MachineLearning。
+    4) 也可用环境变量 AUDIT_ML_DIR 显式指定 04_MachineLearning。
     """
     env = os.environ.get("AUDIT_ML_DIR")
     if env:

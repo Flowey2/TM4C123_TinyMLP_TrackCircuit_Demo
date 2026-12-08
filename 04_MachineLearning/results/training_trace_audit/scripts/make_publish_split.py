@@ -55,17 +55,19 @@ GITHUB_README = r"""# Tiny MLP 训练全过程审计（GitHub 小仓库）
 
 ### 目录放置
 
-推荐把本目录放在原项目根目录下：
+本项目当前推荐的目录布局如下：
 
 ```text
 TM4C123_TinyMLP_TrackCircuit_Demo/
 ├── 03_Python_Runtime/
-├── 04_MachineLearning/
-└── training_trace_audit/     <- 本目录
+└── 04_MachineLearning/
+    └── results/
+        └── training_trace_audit/     <- 本目录
 ```
 
 脚本会自动向上查找 `04_MachineLearning/src/train_mlp.py`，不依赖本机绝对路径；
-也兼容 `training_trace_audit` 与 `TM4C123_TinyMLP_TrackCircuit_Demo` 平级的旧布局。
+同时兼容审计目录位于项目根目录下，以及审计目录与项目仓库平级的旧布局；
+也支持通过环境变量 `AUDIT_ML_DIR` 显式指定机器学习项目目录。
 
 ## 完整逐 batch 记录
 
