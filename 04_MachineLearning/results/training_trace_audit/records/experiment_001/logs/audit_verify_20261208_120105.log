@@ -1,0 +1,1 @@
+2026-12-08 12:01:05,936 | INFO | 一致性结论: {'recorder_preserves_training': True, 'new_model_bitwise_equals_original': True, 'overall_pass': True, 'note': 'overall_pass 为 true 表示：记录开关前后训练完全一致，且新模型参数与原项目 best_model.pth 逐位相同。若为 false，报告中逐项列出差异，绝不修改旧模型来掩盖。'}

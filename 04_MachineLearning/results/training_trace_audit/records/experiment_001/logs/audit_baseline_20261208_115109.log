@@ -1,0 +1,58 @@
+2026-12-08 11:51:09,058 | INFO | ======================================================================
+2026-12-08 11:51:09,058 | INFO | BASELINE 模式：不启用任何记录（用于证明记录器不改变训练结果）
+2026-12-08 11:51:09,059 | INFO | ======================================================================
+2026-12-08 11:51:09,062 | INFO | 加载数据: C:\Users\Lenovo\Desktop\嵌入式结课设计\TM4C123_TinyMLP_TrackCircuit_Demo\04_MachineLearning\data
+2026-12-08 11:51:09,152 | INFO | 官方训练集 (17500, 600)，官方测试集 (10500, 600)
+2026-12-08 11:51:09,211 | INFO | 训练子集 (15750, 600)，验证集 (1750, 600)，测试集保持不变 (10500, 600)
+2026-12-08 11:51:11,864 | INFO | 模型: 600 -> 16 (ReLU) -> 7，参数量 9735
+2026-12-08 11:51:11,864 | INFO | 优化器 Adam(lr=0.001, weight_decay=0.0001)，损失 CrossEntropyLoss，batch=64，epochs=100，seed=42
+2026-12-08 11:51:12,429 | INFO | epoch   1 | train loss 0.196584 acc 0.952571 | val loss 0.009133 acc 1.000000 *
+2026-12-08 11:51:12,918 | INFO | epoch   2 | train loss 0.004705 acc 1.000000 | val loss 0.002436 acc 1.000000 *
+2026-12-08 11:51:13,376 | INFO | epoch   3 | train loss 0.001676 acc 1.000000 | val loss 0.001151 acc 1.000000 *
+2026-12-08 11:51:13,930 | INFO | epoch   4 | train loss 0.000888 acc 1.000000 | val loss 0.000686 acc 1.000000 *
+2026-12-08 11:51:14,394 | INFO | epoch   5 | train loss 0.000565 acc 1.000000 | val loss 0.000465 acc 1.000000 *
+2026-12-08 11:51:14,916 | INFO | epoch   6 | train loss 0.000400 acc 1.000000 | val loss 0.000343 acc 1.000000 *
+2026-12-08 11:51:15,426 | INFO | epoch   7 | train loss 0.000304 acc 1.000000 | val loss 0.000269 acc 1.000000 *
+2026-12-08 11:51:15,953 | INFO | epoch   8 | train loss 0.000243 acc 1.000000 | val loss 0.000221 acc 1.000000 *
+2026-12-08 11:51:16,403 | INFO | epoch   9 | train loss 0.000204 acc 1.000000 | val loss 0.000189 acc 1.000000 *
+2026-12-08 11:51:16,871 | INFO | epoch  10 | train loss 0.000177 acc 1.000000 | val loss 0.000166 acc 1.000000 *
+2026-12-08 11:51:17,350 | INFO | epoch  11 | train loss 0.000158 acc 1.000000 | val loss 0.000150 acc 1.000000 *
+2026-12-08 11:51:17,831 | INFO | epoch  12 | train loss 0.000144 acc 1.000000 | val loss 0.000138 acc 1.000000 *
+2026-12-08 11:51:18,364 | INFO | epoch  13 | train loss 0.000134 acc 1.000000 | val loss 0.000130 acc 1.000000 *
+2026-12-08 11:51:18,960 | INFO | epoch  14 | train loss 0.000127 acc 1.000000 | val loss 0.000124 acc 1.000000 *
+2026-12-08 11:51:19,416 | INFO | epoch  15 | train loss 0.000122 acc 1.000000 | val loss 0.000120 acc 1.000000 *
+2026-12-08 11:51:19,800 | INFO | epoch  16 | train loss 0.000118 acc 1.000000 | val loss 0.000116 acc 1.000000 *
+2026-12-08 11:51:20,277 | INFO | epoch  17 | train loss 0.000114 acc 1.000000 | val loss 0.000113 acc 1.000000 *
+2026-12-08 11:51:20,725 | INFO | epoch  18 | train loss 0.000112 acc 1.000000 | val loss 0.000110 acc 1.000000 *
+2026-12-08 11:51:21,262 | INFO | epoch  19 | train loss 0.000109 acc 1.000000 | val loss 0.000108 acc 1.000000 *
+2026-12-08 11:51:21,714 | INFO | epoch  20 | train loss 0.000106 acc 1.000000 | val loss 0.000105 acc 1.000000 *
+2026-12-08 11:51:22,278 | INFO | epoch  21 | train loss 0.000104 acc 1.000000 | val loss 0.000102 acc 1.000000 *
+2026-12-08 11:51:22,710 | INFO | epoch  22 | train loss 0.000101 acc 1.000000 | val loss 0.000100 acc 1.000000 *
+2026-12-08 11:51:23,261 | INFO | epoch  23 | train loss 0.000099 acc 1.000000 | val loss 0.000097 acc 1.000000 *
+2026-12-08 11:51:23,786 | INFO | epoch  24 | train loss 0.000096 acc 1.000000 | val loss 0.000094 acc 1.000000 *
+2026-12-08 11:51:24,201 | INFO | epoch  25 | train loss 0.000093 acc 1.000000 | val loss 0.000092 acc 1.000000 *
+2026-12-08 11:51:24,726 | INFO | epoch  26 | train loss 0.000091 acc 1.000000 | val loss 0.000091 acc 1.000000 *
+2026-12-08 11:51:25,234 | INFO | epoch  27 | train loss 0.000088 acc 1.000000 | val loss 0.000087 acc 1.000000 *
+2026-12-08 11:51:25,638 | INFO | epoch  28 | train loss 0.000087 acc 1.000000 | val loss 0.000085 acc 1.000000 *
+2026-12-08 11:51:26,060 | INFO | epoch  29 | train loss 0.000084 acc 1.000000 | val loss 0.000083 acc 1.000000 *
+2026-12-08 11:51:26,480 | INFO | epoch  30 | train loss 0.000082 acc 1.000000 | val loss 0.000081 acc 1.000000 *
+2026-12-08 11:51:26,971 | INFO | epoch  31 | train loss 0.000080 acc 1.000000 | val loss 0.000080 acc 1.000000 *
+2026-12-08 11:51:27,362 | INFO | epoch  32 | train loss 0.000079 acc 1.000000 | val loss 0.000078 acc 1.000000 *
+2026-12-08 11:51:28,118 | INFO | epoch  34 | train loss 0.000075 acc 1.000000 | val loss 0.000076 acc 1.000000 *
+2026-12-08 11:51:28,456 | INFO | epoch  35 | train loss 0.000074 acc 1.000000 | val loss 0.000074 acc 1.000000 *
+2026-12-08 11:51:28,752 | INFO | epoch  36 | train loss 0.000073 acc 1.000000 | val loss 0.000072 acc 1.000000 *
+2026-12-08 11:51:29,041 | INFO | epoch  37 | train loss 0.000072 acc 1.000000 | val loss 0.000072 acc 1.000000 *
+2026-12-08 11:51:29,353 | INFO | epoch  38 | train loss 0.000071 acc 1.000000 | val loss 0.000072 acc 1.000000 *
+2026-12-08 11:51:29,727 | INFO | epoch  39 | train loss 0.000070 acc 1.000000 | val loss 0.000071 acc 1.000000 *
+2026-12-08 11:51:30,130 | INFO | epoch  40 | train loss 0.000070 acc 1.000000 | val loss 0.000071 acc 1.000000
+2026-12-08 11:51:30,514 | INFO | epoch  41 | train loss 0.000069 acc 1.000000 | val loss 0.000070 acc 1.000000 *
+2026-12-08 11:51:30,905 | INFO | epoch  42 | train loss 0.000069 acc 1.000000 | val loss 0.000069 acc 1.000000 *
+2026-12-08 11:51:32,037 | INFO | epoch  45 | train loss 0.000068 acc 1.000000 | val loss 0.000066 acc 1.000000 *
+2026-12-08 11:51:32,421 | INFO | epoch  46 | train loss 0.000068 acc 1.000000 | val loss 0.000060 acc 1.000000 *
+2026-12-08 11:51:34,878 | INFO | epoch  50 | train loss 0.000067 acc 1.000000 | val loss 0.000069 acc 1.000000
+2026-12-08 11:51:39,685 | INFO | epoch  60 | train loss 0.000067 acc 1.000000 | val loss 0.000064 acc 1.000000
+2026-12-08 11:51:41,749 | INFO | 早停：验证损失连续 20 轮未改善
+2026-12-08 11:51:41,749 | INFO | 最佳 epoch: 46 | 最佳 val loss: 0.000060 | 训练耗时: 29.9s
+2026-12-08 11:51:41,749 | INFO | 评估验证集/官方测试集 ...
+2026-12-08 11:51:41,770 | INFO | 验证集 acc 1.000000 macro-F1 1.000000
+2026-12-08 11:51:41,771 | INFO | 测试集 acc 1.000000 macro-F1 1.000000

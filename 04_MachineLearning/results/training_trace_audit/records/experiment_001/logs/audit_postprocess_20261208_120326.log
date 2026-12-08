@@ -1,0 +1,6 @@
+2026-12-08 12:03:26,178 | INFO | 开始后处理：梯度检查、单神经元展开、图表、报告
+2026-12-08 12:03:26,265 | INFO | 梯度检查: 12/12 通过，最大相对误差 1.238e-06
+2026-12-08 12:03:26,395 | INFO | 详细计算展开完成: epoch=1 batch=1 sample=0 neurons=[0, 3, 7, 15]
+2026-12-08 12:03:31,151 | INFO | 生成图表 14 张 -> C:\Users\Lenovo\Desktop\嵌入式结课设计\training_trace_audit\records\experiment_001\figures
+2026-12-08 12:03:31,228 | INFO | 技术报告已生成: C:\Users\Lenovo\Desktop\嵌入式结课设计\training_trace_audit\docs\technical_report.md
+2026-12-08 12:03:31,229 | INFO | 后处理完成（SHA256/归档请运行 archive 子命令）

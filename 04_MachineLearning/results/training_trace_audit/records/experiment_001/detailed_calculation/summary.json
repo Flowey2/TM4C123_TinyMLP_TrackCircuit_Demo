@@ -1,0 +1,190 @@
+{
+  "type": "single_sample_neuron_expansion",
+  "created_at": "2026-12-08T12:10:40+08:00",
+  "experiment": "experiment_001",
+  "epoch": 1,
+  "batch": 1,
+  "sample_in_batch": 2,
+  "sample_global_row": 441,
+  "neuron_ids": [
+    0,
+    3,
+    7,
+    15
+  ],
+  "formula": {
+    "hidden": "z_j = sum_i x_i*w_ij + b_j ; h_j = max(0, z_j)",
+    "output": "logit_c = sum_j h_j*w_cj + b_c"
+  },
+  "comparisons": {
+    "input_reconstruction": {
+      "stored_X_available": true,
+      "max_abs_diff_reconstructed_vs_stored": 0.0,
+      "source_stored": "directly_recorded_input_batch"
+    },
+    "hidden_layer": {
+      "neuron_00": {
+        "source": "derived_replay_from_directly_recorded_params_and_dataset",
+        "bias_b1_j": 0.01670415699481964,
+        "sum_before_bias_sequential_f32": 0.1863684058189392,
+        "z_with_bias_sequential_f32": 0.20307256281375885,
+        "numpy_dot_plus_bias_f32": 0.20307256281375885,
+        "stored_Z1_direct": 0.2030724585056305,
+        "relu_h_sequential": 0.20307256281375885,
+        "stored_H1_direct": 0.2030724585056305,
+        "abs_diff_sequential_vs_stored_Z1": 1.043081283569336e-07,
+        "abs_diff_dot_vs_stored_Z1": 1.043081283569336e-07,
+        "abs_diff_relu_vs_stored_H1": 1.043081283569336e-07,
+        "csv": "hidden_neuron_00_epoch_0001_batch_0001_sample_02.csv"
+      },
+      "neuron_03": {
+        "source": "derived_replay_from_directly_recorded_params_and_dataset",
+        "bias_b1_j": -0.015182383358478546,
+        "sum_before_bias_sequential_f32": -0.3622194826602936,
+        "z_with_bias_sequential_f32": -0.37740185856819153,
+        "numpy_dot_plus_bias_f32": -0.3774016797542572,
+        "stored_Z1_direct": -0.37740176916122437,
+        "relu_h_sequential": 0.0,
+        "stored_H1_direct": 0.0,
+        "abs_diff_sequential_vs_stored_Z1": 8.940696716308594e-08,
+        "abs_diff_dot_vs_stored_Z1": 8.940696716308594e-08,
+        "abs_diff_relu_vs_stored_H1": 0.0,
+        "csv": "hidden_neuron_03_epoch_0001_batch_0001_sample_02.csv"
+      },
+      "neuron_07": {
+        "source": "derived_replay_from_directly_recorded_params_and_dataset",
+        "bias_b1_j": 0.03603506088256836,
+        "sum_before_bias_sequential_f32": 0.4173777997493744,
+        "z_with_bias_sequential_f32": 0.45341286063194275,
+        "numpy_dot_plus_bias_f32": 0.45341262221336365,
+        "stored_Z1_direct": 0.45341265201568604,
+        "relu_h_sequential": 0.45341286063194275,
+        "stored_H1_direct": 0.45341265201568604,
+        "abs_diff_sequential_vs_stored_Z1": 2.086162567138672e-07,
+        "abs_diff_dot_vs_stored_Z1": 2.9802322387695312e-08,
+        "abs_diff_relu_vs_stored_H1": 2.086162567138672e-07,
+        "csv": "hidden_neuron_07_epoch_0001_batch_0001_sample_02.csv"
+      },
+      "neuron_15": {
+        "source": "derived_replay_from_directly_recorded_params_and_dataset",
+        "bias_b1_j": 0.040071696043014526,
+        "sum_before_bias_sequential_f32": 0.14072152972221375,
+        "z_with_bias_sequential_f32": 0.18079322576522827,
+        "numpy_dot_plus_bias_f32": 0.18079322576522827,
+        "stored_Z1_direct": 0.18079335987567902,
+        "relu_h_sequential": 0.18079322576522827,
+        "stored_H1_direct": 0.18079335987567902,
+        "abs_diff_sequential_vs_stored_Z1": 1.341104507446289e-07,
+        "abs_diff_dot_vs_stored_Z1": 1.341104507446289e-07,
+        "abs_diff_relu_vs_stored_H1": 1.341104507446289e-07,
+        "csv": "hidden_neuron_15_epoch_0001_batch_0001_sample_02.csv"
+      }
+    },
+    "output_layer": {
+      "source": "derived_replay_using_directly_recorded_H1_and_params",
+      "classes": {
+        "class_0": {
+          "class_name_en": "Healthy",
+          "class_name_cn": "正常状态",
+          "bias_b2_c": -0.09600028395652771,
+          "sum_before_bias_sequential_f32": -0.5793491005897522,
+          "logit_sequential_f32": -0.6753493547439575,
+          "logit_stored_direct": -0.6753493547439575,
+          "abs_diff_sequential_vs_stored": 0.0
+        },
+        "class_1": {
+          "class_name_en": "Poor tuning unit",
+          "class_name_cn": "调谐单元不良",
+          "bias_b2_c": 0.1899772584438324,
+          "sum_before_bias_sequential_f32": 0.2672432065010071,
+          "logit_sequential_f32": 0.4572204649448395,
+          "logit_stored_direct": 0.4572204649448395,
+          "abs_diff_sequential_vs_stored": 0.0
+        },
+        "class_2": {
+          "class_name_en": "Broken rail",
+          "class_name_cn": "断轨",
+          "bias_b2_c": 0.11260125041007996,
+          "sum_before_bias_sequential_f32": 0.5231021046638489,
+          "logit_sequential_f32": 0.6357033252716064,
+          "logit_stored_direct": 0.6357033252716064,
+          "abs_diff_sequential_vs_stored": 0.0
+        },
+        "class_3": {
+          "class_name_en": "Poor mechanical insulation joint",
+          "class_name_cn": "机械绝缘节不良",
+          "bias_b2_c": -0.18254074454307556,
+          "sum_before_bias_sequential_f32": -0.12024050205945969,
+          "logit_sequential_f32": -0.30278125405311584,
+          "logit_stored_direct": -0.30278122425079346,
+          "abs_diff_sequential_vs_stored": 2.9802322387695312e-08
+        },
+        "class_4": {
+          "class_name_en": "Poor attenuator",
+          "class_name_cn": "衰耗器不良",
+          "bias_b2_c": -0.18740540742874146,
+          "sum_before_bias_sequential_f32": -0.20439469814300537,
+          "logit_sequential_f32": -0.3918001055717468,
+          "logit_stored_direct": -0.3918001055717468,
+          "abs_diff_sequential_vs_stored": 0.0
+        },
+        "class_5": {
+          "class_name_en": "Fault of first capacitor at sending end",
+          "class_name_cn": "发送端第一个电容故障",
+          "bias_b2_c": 0.0035097897052764893,
+          "sum_before_bias_sequential_f32": 0.19951385259628296,
+          "logit_sequential_f32": 0.20302364230155945,
+          "logit_stored_direct": 0.20302361249923706,
+          "abs_diff_sequential_vs_stored": 2.9802322387695312e-08
+        },
+        "class_6": {
+          "class_name_en": "Fault of third capacitor at receiving end",
+          "class_name_cn": "接收端第三个电容故障",
+          "bias_b2_c": -0.24113255739212036,
+          "sum_before_bias_sequential_f32": -0.17093761265277863,
+          "logit_sequential_f32": -0.4120701551437378,
+          "logit_stored_direct": -0.4120701551437378,
+          "abs_diff_sequential_vs_stored": 0.0
+        }
+      },
+      "csv": "output_layer_epoch_0001_batch_0001_sample_02.csv"
+    },
+    "prediction": {
+      "y_true": 0,
+      "y_pred_direct": 2,
+      "y_pred_replay": 2,
+      "softmax_direct_logits": [
+        0.0699243925006261,
+        0.2170188835816992,
+        0.2594248930400254,
+        0.10149227443788117,
+        0.092848004911968,
+        0.1683066340498493,
+        0.09098491747795079
+      ],
+      "softmax_replay_logits": [
+        0.06992439236139103,
+        0.2170188831495662,
+        0.2594248925234525,
+        0.10149227121108197,
+        0.0928480047270869,
+        0.16830663873064186,
+        0.09098491729677952
+      ]
+    }
+  },
+  "sources": {
+    "directly_recorded": [
+      "Z1",
+      "H1",
+      "logits",
+      "y_true",
+      "y_pred",
+      "W1/b1/W2/b2 before update",
+      "sample_index"
+    ],
+    "reconstructed": "x_norm from dataset/X_int16 + normalization/mean,std + sample_index",
+    "derived": "per-feature products and cumulative sums (float32 sequential replay)",
+    "caveat": "顺序累加是教学用展开；PyTorch Linear 使用 BLAS/GEMM，累加顺序不同，所以重放值与直接记录的 Z1 有极小差异，差异已在 summary 中量化。"
+  }
+}

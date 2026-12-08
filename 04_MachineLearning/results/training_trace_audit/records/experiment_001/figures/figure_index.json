@@ -1,0 +1,78 @@
+{
+  "created_at": "2026-12-08T12:03:31+08:00",
+  "experiment": "experiment_001",
+  "n_figures": 14,
+  "figures": [
+    {
+      "file": "01_loss_curve.png",
+      "description": "每个 epoch 的训练/验证交叉熵",
+      "source": "training_history.csv (直接采集)"
+    },
+    {
+      "file": "02_accuracy_curve.png",
+      "description": "每个 epoch 的训练/验证准确率",
+      "source": "training_history.csv (直接采集)"
+    },
+    {
+      "file": "03_batch_loss.png",
+      "description": "所有 batch 的平均 loss",
+      "source": "batch_metrics.csv (直接采集)"
+    },
+    {
+      "file": "04_learning_rate.png",
+      "description": "实际学习率（本实验为常数 1e-3）",
+      "source": "training_history.csv (直接采集)"
+    },
+    {
+      "file": "05_gradient_norm.png",
+      "description": "梯度全局范数",
+      "source": "batch_metrics.csv + training_history.csv (直接采集)"
+    },
+    {
+      "file": "06_weight_norm.png",
+      "description": "每个 epoch 检查点中的参数范数",
+      "source": "checkpoints/epoch_*.npz (直接采集)"
+    },
+    {
+      "file": "07_update_magnitude.png",
+      "description": "每个 batch 的参数更新幅度",
+      "source": "batch_metrics.csv (直接采集)"
+    },
+    {
+      "file": "08_gradient_histogram.png",
+      "description": "最后一个 epoch 的 W1 梯度分布",
+      "source": "epoch_0066.h5 (直接采集，抽样显示)"
+    },
+    {
+      "file": "09_weight_histogram.png",
+      "description": "最佳模型权重分布",
+      "source": "final_model/best_model_weights.npz (直接保存)"
+    },
+    {
+      "file": "10_activation_distribution.png",
+      "description": "隐藏层 ReLU 激活分布",
+      "source": "epoch_0066.h5 (直接采集)"
+    },
+    {
+      "file": "11_logits_distribution.png",
+      "description": "输出层 logits 分布",
+      "source": "final_model/test_predictions.npz (直接采集)"
+    },
+    {
+      "file": "12_confusion_matrix.png",
+      "description": "官方测试集七分类混淆矩阵",
+      "source": "final_model/test_predictions.npz (直接采集)"
+    },
+    {
+      "file": "13_per_class_accuracy.png",
+      "description": "每个类别的准确率/召回率与 F1",
+      "source": "metrics.json (由测试集直接计算)"
+    },
+    {
+      "file": "14_train_vs_test.png",
+      "description": "训练集/验证集/测试集表现对比",
+      "source": "training_history.csv + metrics.json (直接采集)"
+    }
+  ],
+  "note": "所有图表只读取本次实验的 CSV/HDF5/最终模型，不含模拟数据。"
+}

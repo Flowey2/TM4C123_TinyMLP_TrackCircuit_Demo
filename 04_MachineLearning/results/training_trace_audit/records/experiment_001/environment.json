@@ -1,0 +1,128 @@
+{
+  "timestamp": "2026-12-08T11:52:03+08:00",
+  "python": {
+    "version": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+    "version_info": [
+      3,
+      14,
+      0
+    ],
+    "executable": "C:\\Python314\\python.exe",
+    "implementation": "CPython"
+  },
+  "platform": {
+    "system": "Windows",
+    "release": "10",
+    "version": "10.0.19045",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "cpu_count_logical": 8
+  },
+  "packages": {
+    "numpy": "2.4.3",
+    "pandas": "3.0.0",
+    "matplotlib": "3.10.8",
+    "h5py": "3.16.0",
+    "scipy": "1.17.0",
+    "sklearn": "1.9.0",
+    "torch": "2.10.0+cpu",
+    "tqdm": "4.67.3"
+  },
+  "dataset": {
+    "data_dir": "04_MachineLearning/data",
+    "files": [
+      {
+        "name": "seven_class_int16.npz",
+        "path": "04_MachineLearning/data/seven_class_int16.npz",
+        "size_bytes": 3381983,
+        "size_human": "3.23 MiB",
+        "sha256": "065ae127716fab6dced988b21f1e9a8a82ecce684914510364ebc1646b790fcc"
+      },
+      {
+        "name": "seven_class.csv",
+        "path": "04_MachineLearning/data/seven_class.csv",
+        "size_bytes": 60248000,
+        "size_human": "57.46 MiB",
+        "sha256": "a83d28d144295221851ce5562767303b5c582219c731e30c0b0d20b9d0a30138"
+      },
+      {
+        "name": "split.npz",
+        "path": "04_MachineLearning/data/split.npz",
+        "size_bytes": 43443,
+        "size_human": "42.42 KiB",
+        "sha256": "db006b3e95bef3f6d7f564ef9b336b0c5663d9477347b6e5eeed5e0ad173fe8d"
+      },
+      {
+        "name": "labels.csv",
+        "path": "04_MachineLearning/data/labels.csv",
+        "size_bytes": 1626438,
+        "size_human": "1.55 MiB",
+        "sha256": "e602be3e241e93ceb7b6116375cb4f820b699e1629486c48d9bbf9c7471620f8"
+      }
+    ],
+    "X": {
+      "shape": [
+        28000,
+        600
+      ],
+      "dtype": "int16",
+      "min": 0,
+      "max": 701,
+      "n_bytes": 33600000
+    },
+    "y": {
+      "shape": [
+        28000
+      ],
+      "dtype": "int64",
+      "classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "counts": {
+        "0": 4000,
+        "1": 4000,
+        "2": 4000,
+        "3": 4000,
+        "4": 4000,
+        "5": 4000,
+        "6": 4000
+      }
+    },
+    "split": {
+      "train_idx": {
+        "size": 17500,
+        "dtype": "int64"
+      },
+      "test_idx": {
+        "size": 10500,
+        "dtype": "int64"
+      }
+    },
+    "recorded_at": "2026-12-08T11:52:02+08:00"
+  },
+  "git": {
+    "is_git_repo": false,
+    "reason": "未找到 .git 目录（原始项目未使用 git 管理）"
+  },
+  "original_training_code": {
+    "original/train_mlp.py": {
+      "path": "04_MachineLearning/src/train_mlp.py",
+      "size": 38301,
+      "sha256": "6370589401785b522df2f1f27bb724ede92005c7bd34f8615827e570a4d06ab1"
+    },
+    "original/labels.py": {
+      "path": "04_MachineLearning/src/labels.py",
+      "size": 4940,
+      "sha256": "6e2a2d46946dcb67c3d7fb1c45fb41a378e0e82a3f457780b6a9aa1c633210ff"
+    }
+  },
+  "merge_note": "本文件在训练结束后合并：运行时版本/CPU 来自训练开始时的快照；数据集 SHA256 与原始训练代码 SHA256 来自记录开始时的清单。没有修改任何训练数值。",
+  "path_note": "Publication copy: machine-specific absolute paths were replaced by repository-relative paths."
+}

@@ -1,0 +1,131 @@
+{
+  "experiment": "experiment_001",
+  "recorder_version": "1.0.0",
+  "started_at": "2026-12-08T11:52:03+08:00",
+  "truncated": false,
+  "config": {
+    "experiment_name": "experiment_001",
+    "model": {
+      "name": "TinyMLP",
+      "input_dim": 600,
+      "hidden_dim": 16,
+      "output_dim": 7,
+      "activation": "ReLU"
+    },
+    "training": {
+      "epochs": 100,
+      "batch_size": 64,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "val_fraction": 0.1,
+      "patience": 20,
+      "seed": 42,
+      "optimizer": "Adam",
+      "loss_function": "torch.nn.CrossEntropyLoss (mean over batch)",
+      "weight_initialization": "PyTorch nn.Linear default: kaiming_uniform_(a=sqrt(5)) for weights; uniform(-1/sqrt(fan_in), 1/sqrt(fan_in)) for bias",
+      "numerical_precision": "float32",
+      "split_method": "official split.npz (17500 train / 10500 test), then train_test_split(test_size=0.10, random_state=42, stratify=y_train_full)",
+      "normalization_method": "standardization; mean/std computed from training split only"
+    },
+    "recording": {
+      "enabled": true,
+      "volume_mode": "per_epoch",
+      "compression": "gzip",
+      "compression_level": 4,
+      "compress_min_bytes": 512,
+      "max_record_bytes": 3200000000,
+      "min_free_bytes": 1200000000,
+      "flush_every_batches": 20,
+      "disk_check_every_batches": 50,
+      "store_input_matrix": "sampled_epochs",
+      "input_matrix_epoch_interval": 5,
+      "optimizer_state_full_every_batches": 50,
+      "grad_explosion_threshold": 1000.0,
+      "grad_vanishing_threshold": 1e-10,
+      "checkpoint_every_epoch": true,
+      "detailed_calculation": {
+        "enabled": true,
+        "epoch": 1,
+        "batch": 1,
+        "sample_in_batch": 2,
+        "hidden_neurons": [
+          0,
+          3,
+          7,
+          15
+        ]
+      },
+      "gradient_check": {
+        "enabled": true,
+        "checkpoint": "best",
+        "n_samples": 8,
+        "eps": 0.0001,
+        "n_entries_per_tensor": 3,
+        "pass_threshold_relative_error": 0.0001
+      },
+      "archive": {
+        "create_zip": true
+      },
+      "truncated": false
+    }
+  },
+  "environment": {
+    "timestamp": "2026-12-08T11:52:03+08:00",
+    "python": {
+      "version": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+      "version_info": [
+        3,
+        14,
+        0
+      ],
+      "executable": "C:\\Python314\\python.exe",
+      "implementation": "CPython"
+    },
+    "platform": {
+      "system": "Windows",
+      "release": "10",
+      "version": "10.0.19045",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "cpu_count_logical": 8
+    },
+    "packages": {
+      "numpy": "2.4.3",
+      "pandas": "3.0.0",
+      "matplotlib": "3.10.8",
+      "h5py": "3.16.0",
+      "scipy": "1.17.0",
+      "sklearn": "1.9.0",
+      "torch": "2.10.0+cpu",
+      "tqdm": "4.67.3"
+    }
+  },
+  "data_provenance": {
+    "directly_recorded": [
+      "每个 batch 的 sample_index、Z1、H1、logits、y_true、y_pred",
+      "batch mean loss、逐样本 loss、分类正确标记",
+      "dW1/db1/dW2/db2/dH1/dZ1",
+      "参数更新前/后的 W1、b1、W2、b2",
+      "lr、参数范数、更新幅度、梯度统计",
+      "优化器 step 与状态统计（完整张量按配置抽样/每 epoch 边界）",
+      "每个 epoch 的验证集前向结果、检查点和训练指标",
+      "官方测试集一次性前向结果"
+    ],
+    "reconstructable": [
+      "未直接保存的 batch 输入 X：可由 dataset/X_int16 + normalization + sample_index 精确重建，HDF5 中标记 X_source",
+      "probs 可由 logits 通过 softmax 重建"
+    ],
+    "derived": [
+      "梯度/参数/更新统计量由直接采集的张量计算",
+      "图表由 CSV/HDF5 记录绘制"
+    ],
+    "independent_validation": [
+      "有限差分梯度检查：独立于训练过程，使用最佳检查点与本独立样本"
+    ],
+    "never_fabricated": "所有图表/报告只读取真实运行记录；不会生成模拟数据冒充训练结果。"
+  },
+  "original_files_modified": false,
+  "original_training_note": "原始 train_mlp.py 未被修改。本脚本导入其 TinyMLP、set_seed、load_dataset、CrossEntropyLoss、Adam 与评估函数，在独立训练循环中逐行镜像原始流程并加入只读观测。",
+  "audit_notes_added_at": "2026-12-08 (post-run documentation only; no numeric training value changed; detailed sample changed from 0 to 2 for a non-zero ReLU example)"
+}

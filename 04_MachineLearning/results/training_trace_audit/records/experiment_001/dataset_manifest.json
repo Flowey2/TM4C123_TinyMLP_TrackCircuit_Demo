@@ -1,0 +1,79 @@
+{
+  "data_dir": "04_MachineLearning/data",
+  "files": [
+    {
+      "name": "seven_class_int16.npz",
+      "path": "04_MachineLearning/data/seven_class_int16.npz",
+      "size_bytes": 3381983,
+      "size_human": "3.23 MiB",
+      "sha256": "065ae127716fab6dced988b21f1e9a8a82ecce684914510364ebc1646b790fcc"
+    },
+    {
+      "name": "seven_class.csv",
+      "path": "04_MachineLearning/data/seven_class.csv",
+      "size_bytes": 60248000,
+      "size_human": "57.46 MiB",
+      "sha256": "a83d28d144295221851ce5562767303b5c582219c731e30c0b0d20b9d0a30138"
+    },
+    {
+      "name": "split.npz",
+      "path": "04_MachineLearning/data/split.npz",
+      "size_bytes": 43443,
+      "size_human": "42.42 KiB",
+      "sha256": "db006b3e95bef3f6d7f564ef9b336b0c5663d9477347b6e5eeed5e0ad173fe8d"
+    },
+    {
+      "name": "labels.csv",
+      "path": "04_MachineLearning/data/labels.csv",
+      "size_bytes": 1626438,
+      "size_human": "1.55 MiB",
+      "sha256": "e602be3e241e93ceb7b6116375cb4f820b699e1629486c48d9bbf9c7471620f8"
+    }
+  ],
+  "X": {
+    "shape": [
+      28000,
+      600
+    ],
+    "dtype": "int16",
+    "min": 0,
+    "max": 701,
+    "n_bytes": 33600000
+  },
+  "y": {
+    "shape": [
+      28000
+    ],
+    "dtype": "int64",
+    "classes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "counts": {
+      "0": 4000,
+      "1": 4000,
+      "2": 4000,
+      "3": 4000,
+      "4": 4000,
+      "5": 4000,
+      "6": 4000
+    }
+  },
+  "split": {
+    "train_idx": {
+      "size": 17500,
+      "dtype": "int64"
+    },
+    "test_idx": {
+      "size": 10500,
+      "dtype": "int64"
+    }
+  },
+  "recorded_at": "2026-12-08T11:52:02+08:00",
+  "path_note": "Publication copy: absolute paths from the generation machine were replaced by repository-relative paths. Original records in records/experiment_001/ remain unchanged."
+}

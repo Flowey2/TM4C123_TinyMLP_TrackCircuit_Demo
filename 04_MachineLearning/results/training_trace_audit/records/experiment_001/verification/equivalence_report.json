@@ -1,0 +1,77 @@
+{
+  "created_at": "2026-12-08T12:01:05+08:00",
+  "experiment": "experiment_001",
+  "checks": {
+    "baseline_vs_recorded": {
+      "initial_state_equal": true,
+      "per_epoch_equal": true,
+      "best_state_equal": true,
+      "history_equal": true,
+      "n_differences": 0,
+      "differences": [],
+      "baseline_epochs": 66,
+      "recorded_epochs": 66
+    },
+    "recorded_vs_original_artifacts": {
+      "model_weights_vs_original": {
+        "per_tensor": {
+          "fc1.bias": {
+            "shape_equal": true,
+            "bitwise_equal": true,
+            "max_abs_diff": 0.0
+          },
+          "fc1.weight": {
+            "shape_equal": true,
+            "bitwise_equal": true,
+            "max_abs_diff": 0.0
+          },
+          "fc2.bias": {
+            "shape_equal": true,
+            "bitwise_equal": true,
+            "max_abs_diff": 0.0
+          },
+          "fc2.weight": {
+            "shape_equal": true,
+            "bitwise_equal": true,
+            "max_abs_diff": 0.0
+          }
+        },
+        "all_bitwise_equal": true,
+        "max_abs_diff": 0.0,
+        "original_sha256": "403e1a3c4aa729f3d686eb94194b6e08275c1e3a89010c93aaa94ef1f86c064a",
+        "new_sha256": "fc02f559b8eb41925e907752984428ca75cbc1217de3918ceb71cfaab59ae5ba"
+      },
+      "normalization_vs_original": {
+        "mean_bitwise_equal": true,
+        "std_bitwise_equal": true,
+        "mean_max_abs_diff": 0.0,
+        "std_max_abs_diff": 0.0
+      },
+      "training_history_vs_original": {
+        "original_epochs": 66,
+        "new_epochs": 66,
+        "max_abs_diff": {
+          "epoch": 0.0,
+          "train_loss": 0.0,
+          "train_accuracy": 0.0,
+          "val_loss": 0.0,
+          "val_accuracy": 0.0,
+          "lr": 0.0
+        },
+        "all_equal_within_1e-12": true
+      },
+      "test_predictions_vs_original": {
+        "y_true_equal": true,
+        "y_pred_equal": true,
+        "logits_max_abs_diff": 0.0,
+        "probs_max_abs_diff": 0.0
+      }
+    }
+  },
+  "conclusion": {
+    "recorder_preserves_training": true,
+    "new_model_bitwise_equals_original": true,
+    "overall_pass": true,
+    "note": "overall_pass 为 true 表示：记录开关前后训练完全一致，且新模型参数与原项目 best_model.pth 逐位相同。若为 false，报告中逐项列出差异，绝不修改旧模型来掩盖。"
+  }
+}

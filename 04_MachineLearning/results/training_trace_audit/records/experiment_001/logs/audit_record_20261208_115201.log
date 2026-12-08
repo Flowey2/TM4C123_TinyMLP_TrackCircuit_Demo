@@ -1,0 +1,130 @@
+2026-12-08 11:52:01,556 | INFO | ======================================================================
+2026-12-08 11:52:01,556 | INFO | RECORD 模式：逐 batch 记录前向/反向/参数更新
+2026-12-08 11:52:01,556 | INFO | 实验目录: C:\Users\Lenovo\Desktop\嵌入式结课设计\training_trace_audit\records\experiment_001
+2026-12-08 11:52:01,556 | INFO | ======================================================================
+2026-12-08 11:52:01,697 | INFO | 加载数据: C:\Users\Lenovo\Desktop\嵌入式结课设计\TM4C123_TinyMLP_TrackCircuit_Demo\04_MachineLearning\data
+2026-12-08 11:52:01,769 | INFO | 官方训练集 (17500, 600)，官方测试集 (10500, 600)
+2026-12-08 11:52:01,821 | INFO | 训练子集 (15750, 600)，验证集 (1750, 600)，测试集保持不变 (10500, 600)
+2026-12-08 11:52:03,723 | INFO | 模型: 600 -> 16 (ReLU) -> 7，参数量 9735
+2026-12-08 11:52:03,723 | INFO | 优化器 Adam(lr=0.001, weight_decay=0.0001)，损失 CrossEntropyLoss，batch=64，epochs=100，seed=42
+2026-12-08 11:52:04,289 | INFO | HDF5 全局数据写入完成: C:\Users\Lenovo\Desktop\嵌入式结课设计\training_trace_audit\records\experiment_001\training_trace.h5 (3.50 MiB)
+2026-12-08 11:52:04,301 | INFO | 记录器已启动，实验目录: C:\Users\Lenovo\Desktop\嵌入式结课设计\training_trace_audit\records\experiment_001
+2026-12-08 11:52:11,946 | INFO | Epoch 1 HDF5 分卷完成: epoch_0001.h5 (57.78 MiB)
+2026-12-08 11:52:11,969 | INFO | epoch   1 | train loss 0.196584 acc 0.952571 | val loss 0.009133 acc 1.000000 *
+2026-12-08 11:52:18,917 | INFO | Epoch 2 HDF5 分卷完成: epoch_0002.h5 (36.20 MiB)
+2026-12-08 11:52:18,946 | INFO | epoch   2 | train loss 0.004705 acc 1.000000 | val loss 0.002436 acc 1.000000 *
+2026-12-08 11:52:25,932 | INFO | Epoch 3 HDF5 分卷完成: epoch_0003.h5 (36.20 MiB)
+2026-12-08 11:52:25,958 | INFO | epoch   3 | train loss 0.001676 acc 1.000000 | val loss 0.001151 acc 1.000000 *
+2026-12-08 11:52:32,766 | INFO | Epoch 4 HDF5 分卷完成: epoch_0004.h5 (36.25 MiB)
+2026-12-08 11:52:32,791 | INFO | epoch   4 | train loss 0.000888 acc 1.000000 | val loss 0.000686 acc 1.000000 *
+2026-12-08 11:52:39,599 | INFO | Epoch 5 HDF5 分卷完成: epoch_0005.h5 (36.27 MiB)
+2026-12-08 11:52:39,617 | INFO | epoch   5 | train loss 0.000565 acc 1.000000 | val loss 0.000465 acc 1.000000 *
+2026-12-08 11:52:47,223 | INFO | Epoch 6 HDF5 分卷完成: epoch_0006.h5 (57.87 MiB)
+2026-12-08 11:52:47,247 | INFO | epoch   6 | train loss 0.000400 acc 1.000000 | val loss 0.000343 acc 1.000000 *
+2026-12-08 11:52:54,181 | INFO | Epoch 7 HDF5 分卷完成: epoch_0007.h5 (36.26 MiB)
+2026-12-08 11:52:54,204 | INFO | epoch   7 | train loss 0.000304 acc 1.000000 | val loss 0.000269 acc 1.000000 *
+2026-12-08 11:53:00,975 | INFO | Epoch 8 HDF5 分卷完成: epoch_0008.h5 (36.27 MiB)
+2026-12-08 11:53:00,995 | INFO | epoch   8 | train loss 0.000243 acc 1.000000 | val loss 0.000221 acc 1.000000 *
+2026-12-08 11:53:07,783 | INFO | Epoch 9 HDF5 分卷完成: epoch_0009.h5 (36.26 MiB)
+2026-12-08 11:53:07,801 | INFO | epoch   9 | train loss 0.000204 acc 1.000000 | val loss 0.000189 acc 1.000000 *
+2026-12-08 11:53:14,792 | INFO | Epoch 10 HDF5 分卷完成: epoch_0010.h5 (36.25 MiB)
+2026-12-08 11:53:14,822 | INFO | epoch  10 | train loss 0.000177 acc 1.000000 | val loss 0.000166 acc 1.000000 *
+2026-12-08 11:53:22,348 | INFO | Epoch 11 HDF5 分卷完成: epoch_0011.h5 (57.86 MiB)
+2026-12-08 11:53:22,369 | INFO | epoch  11 | train loss 0.000158 acc 1.000000 | val loss 0.000150 acc 1.000000 *
+2026-12-08 11:53:29,880 | INFO | Epoch 12 HDF5 分卷完成: epoch_0012.h5 (36.23 MiB)
+2026-12-08 11:53:29,899 | INFO | epoch  12 | train loss 0.000144 acc 1.000000 | val loss 0.000138 acc 1.000000 *
+2026-12-08 11:53:37,171 | INFO | Epoch 13 HDF5 分卷完成: epoch_0013.h5 (36.21 MiB)
+2026-12-08 11:53:37,198 | INFO | epoch  13 | train loss 0.000134 acc 1.000000 | val loss 0.000130 acc 1.000000 *
+2026-12-08 11:53:43,993 | INFO | Epoch 14 HDF5 分卷完成: epoch_0014.h5 (36.20 MiB)
+2026-12-08 11:53:44,012 | INFO | epoch  14 | train loss 0.000127 acc 1.000000 | val loss 0.000124 acc 1.000000 *
+2026-12-08 11:53:50,893 | INFO | Epoch 15 HDF5 分卷完成: epoch_0015.h5 (36.18 MiB)
+2026-12-08 11:53:50,912 | INFO | epoch  15 | train loss 0.000122 acc 1.000000 | val loss 0.000120 acc 1.000000 *
+2026-12-08 11:53:58,659 | INFO | Epoch 16 HDF5 分卷完成: epoch_0016.h5 (57.79 MiB)
+2026-12-08 11:53:58,679 | INFO | epoch  16 | train loss 0.000118 acc 1.000000 | val loss 0.000116 acc 1.000000 *
+2026-12-08 11:54:06,934 | INFO | Epoch 17 HDF5 分卷完成: epoch_0017.h5 (36.15 MiB)
+2026-12-08 11:54:06,962 | INFO | epoch  17 | train loss 0.000114 acc 1.000000 | val loss 0.000113 acc 1.000000 *
+2026-12-08 11:54:17,417 | INFO | Epoch 18 HDF5 分卷完成: epoch_0018.h5 (36.11 MiB)
+2026-12-08 11:54:17,441 | INFO | epoch  18 | train loss 0.000112 acc 1.000000 | val loss 0.000110 acc 1.000000 *
+2026-12-08 11:54:26,345 | INFO | Epoch 19 HDF5 分卷完成: epoch_0019.h5 (36.07 MiB)
+2026-12-08 11:54:26,370 | INFO | epoch  19 | train loss 0.000109 acc 1.000000 | val loss 0.000108 acc 1.000000 *
+2026-12-08 11:54:35,666 | INFO | Epoch 20 HDF5 分卷完成: epoch_0020.h5 (36.06 MiB)
+2026-12-08 11:54:35,696 | INFO | epoch  20 | train loss 0.000106 acc 1.000000 | val loss 0.000105 acc 1.000000 *
+2026-12-08 11:54:45,566 | INFO | Epoch 21 HDF5 分卷完成: epoch_0021.h5 (57.64 MiB)
+2026-12-08 11:54:45,586 | INFO | epoch  21 | train loss 0.000104 acc 1.000000 | val loss 0.000102 acc 1.000000 *
+2026-12-08 11:54:52,805 | INFO | Epoch 22 HDF5 分卷完成: epoch_0022.h5 (35.98 MiB)
+2026-12-08 11:54:52,829 | INFO | epoch  22 | train loss 0.000101 acc 1.000000 | val loss 0.000100 acc 1.000000 *
+2026-12-08 11:54:59,812 | INFO | Epoch 23 HDF5 分卷完成: epoch_0023.h5 (35.92 MiB)
+2026-12-08 11:54:59,841 | INFO | epoch  23 | train loss 0.000099 acc 1.000000 | val loss 0.000097 acc 1.000000 *
+2026-12-08 11:55:06,851 | INFO | Epoch 24 HDF5 分卷完成: epoch_0024.h5 (35.85 MiB)
+2026-12-08 11:55:06,871 | INFO | epoch  24 | train loss 0.000096 acc 1.000000 | val loss 0.000094 acc 1.000000 *
+2026-12-08 11:55:13,860 | INFO | Epoch 25 HDF5 分卷完成: epoch_0025.h5 (35.78 MiB)
+2026-12-08 11:55:13,891 | INFO | epoch  25 | train loss 0.000093 acc 1.000000 | val loss 0.000092 acc 1.000000 *
+2026-12-08 11:55:22,029 | INFO | Epoch 26 HDF5 分卷完成: epoch_0026.h5 (57.32 MiB)
+2026-12-08 11:55:22,048 | INFO | epoch  26 | train loss 0.000091 acc 1.000000 | val loss 0.000091 acc 1.000000 *
+2026-12-08 11:55:29,145 | INFO | Epoch 27 HDF5 分卷完成: epoch_0027.h5 (35.63 MiB)
+2026-12-08 11:55:29,169 | INFO | epoch  27 | train loss 0.000088 acc 1.000000 | val loss 0.000087 acc 1.000000 *
+2026-12-08 11:55:36,380 | INFO | Epoch 28 HDF5 分卷完成: epoch_0028.h5 (35.54 MiB)
+2026-12-08 11:55:36,406 | INFO | epoch  28 | train loss 0.000087 acc 1.000000 | val loss 0.000085 acc 1.000000 *
+2026-12-08 11:55:43,517 | INFO | Epoch 29 HDF5 分卷完成: epoch_0029.h5 (35.49 MiB)
+2026-12-08 11:55:43,534 | INFO | epoch  29 | train loss 0.000084 acc 1.000000 | val loss 0.000083 acc 1.000000 *
+2026-12-08 11:55:50,592 | INFO | Epoch 30 HDF5 分卷完成: epoch_0030.h5 (35.41 MiB)
+2026-12-08 11:55:50,610 | INFO | epoch  30 | train loss 0.000082 acc 1.000000 | val loss 0.000081 acc 1.000000 *
+2026-12-08 11:55:58,516 | INFO | Epoch 31 HDF5 分卷完成: epoch_0031.h5 (56.90 MiB)
+2026-12-08 11:55:58,534 | INFO | epoch  31 | train loss 0.000080 acc 1.000000 | val loss 0.000080 acc 1.000000 *
+2026-12-08 11:56:05,626 | INFO | Epoch 32 HDF5 分卷完成: epoch_0032.h5 (35.22 MiB)
+2026-12-08 11:56:05,645 | INFO | epoch  32 | train loss 0.000079 acc 1.000000 | val loss 0.000078 acc 1.000000 *
+2026-12-08 11:56:12,679 | INFO | Epoch 33 HDF5 分卷完成: epoch_0033.h5 (35.15 MiB)
+2026-12-08 11:56:19,635 | INFO | Epoch 34 HDF5 分卷完成: epoch_0034.h5 (35.02 MiB)
+2026-12-08 11:56:19,656 | INFO | epoch  34 | train loss 0.000075 acc 1.000000 | val loss 0.000076 acc 1.000000 *
+2026-12-08 11:56:26,630 | INFO | Epoch 35 HDF5 分卷完成: epoch_0035.h5 (34.92 MiB)
+2026-12-08 11:56:26,650 | INFO | epoch  35 | train loss 0.000074 acc 1.000000 | val loss 0.000074 acc 1.000000 *
+2026-12-08 11:56:34,465 | INFO | Epoch 36 HDF5 分卷完成: epoch_0036.h5 (56.41 MiB)
+2026-12-08 11:56:34,491 | INFO | epoch  36 | train loss 0.000073 acc 1.000000 | val loss 0.000072 acc 1.000000 *
+2026-12-08 11:56:41,452 | INFO | Epoch 37 HDF5 分卷完成: epoch_0037.h5 (34.64 MiB)
+2026-12-08 11:56:41,480 | INFO | epoch  37 | train loss 0.000072 acc 1.000000 | val loss 0.000072 acc 1.000000 *
+2026-12-08 11:56:48,376 | INFO | Epoch 38 HDF5 分卷完成: epoch_0038.h5 (34.55 MiB)
+2026-12-08 11:56:48,400 | INFO | epoch  38 | train loss 0.000071 acc 1.000000 | val loss 0.000072 acc 1.000000 *
+2026-12-08 11:56:55,434 | INFO | Epoch 39 HDF5 分卷完成: epoch_0039.h5 (34.44 MiB)
+2026-12-08 11:56:55,460 | INFO | epoch  39 | train loss 0.000070 acc 1.000000 | val loss 0.000071 acc 1.000000 *
+2026-12-08 11:57:02,560 | INFO | Epoch 40 HDF5 分卷完成: epoch_0040.h5 (34.34 MiB)
+2026-12-08 11:57:02,577 | INFO | epoch  40 | train loss 0.000070 acc 1.000000 | val loss 0.000071 acc 1.000000
+2026-12-08 11:57:10,188 | INFO | Epoch 41 HDF5 分卷完成: epoch_0041.h5 (55.85 MiB)
+2026-12-08 11:57:10,210 | INFO | epoch  41 | train loss 0.000069 acc 1.000000 | val loss 0.000070 acc 1.000000 *
+2026-12-08 11:57:17,031 | INFO | Epoch 42 HDF5 分卷完成: epoch_0042.h5 (34.18 MiB)
+2026-12-08 11:57:17,056 | INFO | epoch  42 | train loss 0.000069 acc 1.000000 | val loss 0.000069 acc 1.000000 *
+2026-12-08 11:57:23,940 | INFO | Epoch 43 HDF5 分卷完成: epoch_0043.h5 (34.16 MiB)
+2026-12-08 11:57:30,907 | INFO | Epoch 44 HDF5 分卷完成: epoch_0044.h5 (34.12 MiB)
+2026-12-08 11:57:38,056 | INFO | Epoch 45 HDF5 分卷完成: epoch_0045.h5 (34.10 MiB)
+2026-12-08 11:57:38,077 | INFO | epoch  45 | train loss 0.000068 acc 1.000000 | val loss 0.000066 acc 1.000000 *
+2026-12-08 11:57:45,744 | INFO | Epoch 46 HDF5 分卷完成: epoch_0046.h5 (55.73 MiB)
+2026-12-08 11:57:45,763 | INFO | epoch  46 | train loss 0.000068 acc 1.000000 | val loss 0.000060 acc 1.000000 *
+2026-12-08 11:57:52,595 | INFO | Epoch 47 HDF5 分卷完成: epoch_0047.h5 (34.12 MiB)
+2026-12-08 11:57:59,759 | INFO | Epoch 48 HDF5 分卷完成: epoch_0048.h5 (34.10 MiB)
+2026-12-08 11:58:06,613 | INFO | Epoch 49 HDF5 分卷完成: epoch_0049.h5 (34.09 MiB)
+2026-12-08 11:58:13,634 | INFO | Epoch 50 HDF5 分卷完成: epoch_0050.h5 (34.12 MiB)
+2026-12-08 11:58:13,658 | INFO | epoch  50 | train loss 0.000067 acc 1.000000 | val loss 0.000069 acc 1.000000
+2026-12-08 11:58:21,223 | INFO | Epoch 51 HDF5 分卷完成: epoch_0051.h5 (55.75 MiB)
+2026-12-08 11:58:28,332 | INFO | Epoch 52 HDF5 分卷完成: epoch_0052.h5 (34.13 MiB)
+2026-12-08 11:58:35,150 | INFO | Epoch 53 HDF5 分卷完成: epoch_0053.h5 (34.13 MiB)
+2026-12-08 11:58:42,707 | INFO | Epoch 54 HDF5 分卷完成: epoch_0054.h5 (34.13 MiB)
+2026-12-08 11:58:50,142 | INFO | Epoch 55 HDF5 分卷完成: epoch_0055.h5 (34.15 MiB)
+2026-12-08 11:58:58,094 | INFO | Epoch 56 HDF5 分卷完成: epoch_0056.h5 (55.75 MiB)
+2026-12-08 11:59:05,920 | INFO | Epoch 57 HDF5 分卷完成: epoch_0057.h5 (34.16 MiB)
+2026-12-08 11:59:15,389 | INFO | Epoch 58 HDF5 分卷完成: epoch_0058.h5 (34.17 MiB)
+2026-12-08 11:59:28,995 | INFO | Epoch 59 HDF5 分卷完成: epoch_0059.h5 (34.14 MiB)
+2026-12-08 11:59:41,342 | INFO | Epoch 60 HDF5 分卷完成: epoch_0060.h5 (34.16 MiB)
+2026-12-08 11:59:41,363 | INFO | epoch  60 | train loss 0.000067 acc 1.000000 | val loss 0.000064 acc 1.000000
+2026-12-08 11:59:55,255 | INFO | Epoch 61 HDF5 分卷完成: epoch_0061.h5 (55.78 MiB)
+2026-12-08 12:00:07,953 | INFO | Epoch 62 HDF5 分卷完成: epoch_0062.h5 (34.14 MiB)
+2026-12-08 12:00:20,989 | INFO | Epoch 63 HDF5 分卷完成: epoch_0063.h5 (34.15 MiB)
+2026-12-08 12:00:32,988 | INFO | Epoch 64 HDF5 分卷完成: epoch_0064.h5 (34.12 MiB)
+2026-12-08 12:00:45,679 | INFO | Epoch 65 HDF5 分卷完成: epoch_0065.h5 (34.15 MiB)
+2026-12-08 12:00:58,969 | INFO | Epoch 66 HDF5 分卷完成: epoch_0066.h5 (55.77 MiB)
+2026-12-08 12:00:59,002 | INFO | 早停：验证损失连续 20 轮未改善
+2026-12-08 12:00:59,023 | INFO | 最佳 epoch: 46 | 最佳 val loss: 0.000060 | 训练耗时: 534.7s
+2026-12-08 12:00:59,023 | INFO | 评估验证集/官方测试集 ...
+2026-12-08 12:00:59,128 | INFO | 验证集 acc 1.000000 macro-F1 1.000000
+2026-12-08 12:00:59,129 | INFO | 测试集 acc 1.000000 macro-F1 1.000000
+2026-12-08 12:00:59,363 | INFO | 最终模型已保存到 C:\Users\Lenovo\Desktop\嵌入式结课设计\training_trace_audit\records\experiment_001\final_model
+2026-12-08 12:00:59,424 | INFO | 记录器结束。HDF5=2.56 GiB，异常=0
+2026-12-08 12:00:59,425 | INFO | 记录完成，最终模型: C:\Users\Lenovo\Desktop\嵌入式结课设计\training_trace_audit\records\experiment_001\final_model\best_model.pth

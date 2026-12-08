@@ -1,0 +1,136 @@
+{
+  "experiment": "experiment_001",
+  "best_epoch": 46,
+  "best_val_loss": 6.0216072597540915e-05,
+  "test": {
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "per_class_precision": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "per_class_f1": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "support": [
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500
+    ],
+    "confusion_matrix": [
+      [
+        1500,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1500,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1500,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1500,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1500,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1500,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1500
+      ]
+    ]
+  },
+  "test_accuracy": 1.0,
+  "config": {
+    "model": "TinyMLP",
+    "input_dim": 600,
+    "hidden_dim": 16,
+    "output_dim": 7,
+    "activation": "ReLU",
+    "n_parameters": 9735,
+    "seed": 42,
+    "epochs_run": 66,
+    "best_epoch": 46,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "val_fraction": 0.1,
+    "patience": 20,
+    "normalization": "standardization; mean/std computed from training split only",
+    "label_mapping_status": "provisional",
+    "label_mapping_source": "Tao et al. (2024), Table 2, class order 0-6; Figshare 21781463 provides no independent label map",
+    "train_size": 15750,
+    "val_size": 1750,
+    "test_size": 10500
+  },
+  "source": "directly_recorded_at_end_of_training"
+}

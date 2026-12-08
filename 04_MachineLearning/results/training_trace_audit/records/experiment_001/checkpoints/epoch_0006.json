@@ -1,0 +1,16 @@
+{
+  "epoch": 6,
+  "is_best": true,
+  "size_bytes": 110375,
+  "sha256": "b5f291695c7755335c7da85faae19a0a3285a73b77ad3486f74bf1bd544713d4",
+  "created_at": "2026-12-08T11:52:47+08:00",
+  "history": {
+    "epoch": 6,
+    "train_loss": 0.0003996927089109603,
+    "train_accuracy": 1.0,
+    "val_loss": 0.00034344475716352463,
+    "val_accuracy": 1.0,
+    "lr": 0.001
+  },
+  "source": "directly_recorded_checkpoint_at_epoch_end"
+}

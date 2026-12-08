@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.pyo
+records/experiment_001/trace/*.h5
+!records/experiment_001/trace/epoch_0001.h5

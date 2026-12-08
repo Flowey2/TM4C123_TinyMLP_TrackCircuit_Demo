@@ -1,0 +1,60 @@
+{
+  "experiment_name": "experiment_001",
+  "model": {
+    "name": "TinyMLP",
+    "input_dim": 600,
+    "hidden_dim": 16,
+    "output_dim": 7,
+    "activation": "ReLU"
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "val_fraction": 0.10,
+    "patience": 20,
+    "seed": 42,
+    "optimizer": "Adam",
+    "loss_function": "torch.nn.CrossEntropyLoss (mean over batch)",
+    "weight_initialization": "PyTorch nn.Linear default: kaiming_uniform_(a=sqrt(5)) for weights; uniform(-1/sqrt(fan_in), 1/sqrt(fan_in)) for bias",
+    "numerical_precision": "float32",
+    "split_method": "official split.npz (17500 train / 10500 test), then train_test_split(test_size=0.10, random_state=42, stratify=y_train_full)",
+    "normalization_method": "standardization; mean/std computed from training split only"
+  },
+  "recording": {
+    "enabled": true,
+    "volume_mode": "per_epoch",
+    "compression": "gzip",
+    "compression_level": 4,
+    "compress_min_bytes": 512,
+    "max_record_bytes": 3200000000,
+    "min_free_bytes": 1200000000,
+    "flush_every_batches": 20,
+    "disk_check_every_batches": 50,
+    "store_input_matrix": "sampled_epochs",
+    "input_matrix_epoch_interval": 5,
+    "optimizer_state_full_every_batches": 50,
+    "grad_explosion_threshold": 1000.0,
+    "grad_vanishing_threshold": 1e-10,
+    "checkpoint_every_epoch": true,
+    "detailed_calculation": {
+      "enabled": true,
+      "epoch": 1,
+      "batch": 1,
+      "sample_in_batch": 2,
+      "hidden_neurons": [0, 3, 7, 15]
+    },
+    "gradient_check": {
+      "enabled": true,
+      "checkpoint": "best",
+      "n_samples": 8,
+      "eps": 0.0001,
+      "n_entries_per_tensor": 3,
+      "pass_threshold_relative_error": 0.0001
+    },
+    "archive": {
+      "create_zip": true
+    }
+  }
+}
